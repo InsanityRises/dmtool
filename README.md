@@ -1,19 +1,23 @@
 DM Tool
 
-A desktop GUI tool designed for Dungeons & Dragons Dungeon Masters to quickly roll dice, generate character names, and roll ability scores during sessions.
+A desktop GUI tool designed for Dungeons & Dragons Dungeon Masters to quickly roll dice, generate character names, roll ability scores, and generate AI backstories during sessions.
 Features
 
     Dice Rolling: Roll customizable quantities of standard D&D dice (d4–d20, d100).
 
-    Character Name Generator: Generates fantasy names from a curated list.
+    Character Name Generator: Generates fantasy names based on species.
 
-    Ability Score Rolling: Automatically rolls standard D&D stats.
+    Ability Score Rolling: Automatically rolls standard D&D stats with configurable minimum totals.
+
+    AI Backstory Generation: Generates concise character backstories using an LLM based on the character's generated name and species.
 
 Prerequisites
 
     Python 3.12+
 
     uv for dependency management
+
+    An OpenRouter (or Gemini) API key
 
 Installation & Setup
 
@@ -26,17 +30,21 @@ Installation & Setup
     Install dependencies:
     uv sync
 
+    Configure environment variables:
+    Create a .env file in the root directory and add your API key:
+    OPENROUTER_API_KEY=your_api_key_here
+
     Run the application:
     uv run main.py
 
 Roadmap
 
-    Species-specific name generation
+    [ ] Species-specific name lists expansion in names.json
 
-    AI-powered character backstory generation
+    [x] AI-powered character backstory generation
 
-    Interactive dice pool interface
+    [ ] Interactive dice pool interface
 
-    In-app editing for names.json
+    [ ] In-app editing for names.json
 
-    Animated/physics-based dice rolls
+    [ ] Animated/physics-based dice rolls
