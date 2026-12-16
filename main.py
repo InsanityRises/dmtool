@@ -3,6 +3,8 @@ import tkinter as tk
 from tkinter import ttk
 from names import generate_name
 from constants import MIN_TOTAL, MAX_TOTAL
+from backstory import generate_backstory
+
 
 def roll_d4(dice_count, dice_result_text):
     count = dice_count.get()
@@ -75,7 +77,18 @@ def generate_stats(stats_benchmark, stats_result_label):
     formatted_results = "\n".join(f"{stat.upper()}: {value}" for stat, value in results.items())
     stats_result_label.config(text=formatted_results)
 
-
+def create_backstory(species_entry, species_result_label, backstory_result_label):
+    name = species_result_label.cget("text")
+    species = species_entry.get().strip() or "character"
+    if not name:
+        backstory_result_label.config(text="Please generate a name first!")
+        return
+    
+    backstory_result_label.config(text="Generating backstory, please wait...")
+    backstory_result_label.update()
+    
+    story = generate_backstory(name, species) 
+    backstory_result_label.config(text=story)
 
 
 
@@ -134,13 +147,18 @@ def main():
     stats_benchmark.grid(row=3, column=1)
     stats_result_label = tk.Label(character_frame, text="", anchor="w", justify="left", wraplength=250)
     stats_result_label.grid(row=4, column=1)
+    backstory_result_label = tk.Label(character_frame, text="", wraplength=400, justify="left", anchor="w")
+    backstory_result_label.grid(row=6, column=0, columnspan=2, padx=10, pady=10)
 
     #Initialize button for Generating Characters
     generate_name_button = tk.Button(character_frame, width=20, height=3, bg="#94c5dd", text="Generate Name", font=("evogria", 25, "bold"), command=lambda: create_name(species_entry, species_result_label))
     generate_stats_button = tk.Button(character_frame, width=20, height=3, bg="#94c5dd", text="Generate Ability Scores", font=("evoria", 25, "bold"), command=lambda: generate_stats(stats_benchmark, stats_result_label))
+    generate_backstory_button = tk.Button(character_frame, width=20, height=3, bg="#94c5dd", text="Generate Backstory", font=("evoria", 25, "bold"),command=lambda: create_backstory(species_entry, species_result_label, backstory_result_label))
     #Place buttons for Generating Characters
     generate_name_button.grid(row=2, column=0)
     generate_stats_button.grid(row=4, column=0)
+    generate_backstory_button.grid(row=5, column=0, columnspan=2)
+
 
     window.mainloop()
 
