@@ -1,11 +1,23 @@
 import os
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, AuthenticationError
 
 load_dotenv()
 api_key = os.environ.get("OPENROUTER_API_KEY")
 if api_key is None:
     raise RuntimeError("missing api key")
+
+def check_openai_api_key(api_key):
+    client = OpenAI(
+        api_key=api_key,
+        base_url="https://openrouter.ai/api/v1",
+        )
+    try:
+        client.models.list()
+    except AuthenticationError:
+        return False
+    else:
+        return True
 
 client = OpenAI(
     api_key=api_key,

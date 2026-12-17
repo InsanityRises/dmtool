@@ -39,7 +39,7 @@ Installation & Setup
 
 Roadmap
 
-    [ ] Species-specific name lists expansion in names.json
+    [x] Species-specific name lists expansion in names.json
 
     [x] AI-powered character backstory generation
 

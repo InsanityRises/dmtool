@@ -5,23 +5,8 @@ with open("names.json", "r", encoding="utf-8") as file:
     data = json.load(file)
 species_list = [s for s in data["species"].keys() if s != "special"]
 
-dwarf_given_names = data["species"]["dwarf"]["given_names"]
-dwarf_last_prefix = data["species"]["dwarf"]["prefixes"]
-dwarf_last_suffix = data["species"]["dwarf"]["suffixes"]
-elf_given_names = data["species"]["elf"]["given_names"]
-elf_last_prefix = data["species"]["elf"]["prefixes"]
-elf_last_suffix = data["species"]["elf"]["suffixes"]
-halfling_given_names = data["species"]["halfling"]["given_names"]
-halfling_last_prefix = data["species"]["halfling"]["prefixes"]
-halfling_last_suffix = data["species"]["halfling"]["suffixes"]
-orc_given_names = data["species"]["orc"]["given_names"]
-orc_last_prefix = data["species"]["orc"]["prefixes"]
-orc_last_suffix = data["species"]["orc"]["suffixes"]
 special_last_prefix = data["species"]["special"]["prefixes"]
 special_last_suffix = data["species"]["special"]["suffixes"]
-human_given_name = data["species"]["human"]["given_names"]
-human_last_name = data["species"]["human"]["last_names"]
-
 
 
 def generate_name(species):
