@@ -1,0 +1,41 @@
+import dice
+from names import generate_name
+from constants import MIN_TOTAL, MAX_TOTAL
+from backstory import generate_backstory
+
+
+def roll_dice(die_func, count, die_name):
+    results = die_func(count)
+    if count == 1:
+        return f"Roll ({count}{die_name}): {results[0]}"
+    return f"Roll ({count}{die_name}): {results}\nTotal: {sum(results)}"
+
+
+def create_name(species_entry):
+    species = species_entry.get().strip().lower()
+    full_name = generate_name(species)
+    return full_name
+
+def generate_stats(stats_benchmark):
+    try:
+        benchmark = int(stats_benchmark.get())
+        results = dice.roll_ability_scores(benchmark)
+    except ValueError as error:
+        invalid_entry =f"Error: {error}"
+        return invalid_entry
+    formatted_results = "\n".join(f"{stat.upper()}: {value}" for stat, value in results.items())
+    return formatted_results
+
+def create_backstory(window, species_entry, species_result_text, backstory_result_text):
+    name = species_result_text.get()
+    species = species_entry.get().strip() or "character"
+    # Check if empty or still the default placeholder
+    if not name or name == "Name Shows here:":
+        backstory_result_text.set("Please generate a name first!")
+        return
+    
+    backstory_result_text.set("Generating backstory, please wait...")
+    window.update()
+    
+    story = generate_backstory(name, species) 
+    backstory_result_text.set(story)
