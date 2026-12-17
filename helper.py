@@ -21,9 +21,16 @@ def generate_stats(stats_benchmark):
         benchmark = int(stats_benchmark.get())
         results = dice.roll_ability_scores(benchmark)
     except ValueError as error:
-        invalid_entry =f"Error: {error}"
-        return invalid_entry
-    formatted_results = "\n".join(f"{stat.upper()}: {value}" for stat, value in results.items())
+        return f"Error: {error}"
+
+    def format_mod(val):
+        mod = (val - 10) // 2
+        return f"+{mod}" if mod >= 0 else f"{mod}"
+
+    formatted_results = "\n".join(
+        f"{stat.upper()}: {value} ({format_mod(value)})" 
+        for stat, value in results.items()
+    )
     return formatted_results
 
 def create_backstory(window, species_entry, species_result_text, backstory_result_text):
