@@ -4,6 +4,8 @@ from tkinter import ttk
 from constants import MIN_TOTAL, MAX_TOTAL
 from helper import *
 from names import species_list
+import sys
+
 
 
 def main():
@@ -17,33 +19,82 @@ def main():
     window.rowconfigure(0, weight=1)
     window.rowconfigure(2, weight=1)
 
+    #Function to update die pool per click. 
+    def update_die_pool(die: str, amount: int):
+        new_count = die_pool[die] + amount
+        die_pool[die] = max(0, new_count)
+        die_pool_display_text.set(format_die_pool(die_pool))
+
+    def clear_die_pool():
+        for die in die_pool:
+            die_pool[die] = 0
+        die_pool_display_text.set(format_die_pool(die_pool))
+
+    #Initialize right_click to account for OS differences.
+    RIGHT_CLICK = "<Button-2>" if sys.platform == "darwin" else "<Button-3>"
+    SHIFT_RIGHT_CLICK = "<Shift-Button-2>" if sys.platform == "darwin" else "<Shift-Button-3>"
+
     #Initialize variables for the dice frame all the dice buttons and results will go to. 
     dice_frame = tk.Frame(window, width=400, height=600, padx=10, pady=30)
     dice_frame.grid_propagate(False)
     dice_frame.grid(row=1, column=1, padx=10, pady=10)
+    dice_frame_label = tk.Label(dice_frame, text="Click a die button to add die to die pool. Click 'Roll Dice' to roll the die pool.", wraplength=275)
+    die_pool = {"d4": 0, "d6": 0, "d8": 0, "d10": 0, "d12": 0, "d20": 0, "d100": 0}
+    die_pool_display_text = tk.StringVar(value="Current Die Pool: Empty")
+    die_pool_display = tk.Label(dice_frame, textvariable=die_pool_display_text, wraplength=200, justify="center", bg="#e0e0e0", fg="black")
     dice_result_text = tk.StringVar(value="Roll result here:")
-    dice_result_display = tk.Label(dice_frame, textvariable=dice_result_text, width=30, height=3, justify="center", bg="#94c5dd", fg="black")
-    d4_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="ROLL d4s", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(dice.d4, dice_count.get(), "d4")))    
-    d6_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="ROLL d6s", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(dice.d6, dice_count.get(), "d6")))    
-    d8_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="ROLL d8s", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(dice.d8, dice_count.get(), "d8")))    
-    d10_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="ROLL d10s", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(dice.d10, dice_count.get(), "d10")))    
-    d12_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="ROLL d12s", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(dice.d12, dice_count.get(), "d12")))    
-    d20_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="ROLL d20s", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(dice.d20, dice_count.get(), "d20")))    
-    d100_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="ROLL d100s", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(dice.d100, dice_count.get(), "d100")))
-    dice_count = tk.IntVar(value=1)
-    count_box = tk.Spinbox(dice_frame, from_=1, to=10, textvariable=dice_count, width=5)
-    count_label = tk.Label(dice_frame, text="Number of dice:")
+    dice_result_display = tk.Label(dice_frame, textvariable=dice_result_text, width=30, justify="center", bg="#94c5dd", fg="black")
+    d4_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d4", font=("evogria", 25, "bold"))    
+    d6_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d6", font=("evogria", 25, "bold"))    
+    d8_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d8", font=("evogria", 25, "bold"))    
+    d10_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d10", font=("evogria", 25, "bold"))    
+    d12_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d12", font=("evogria", 25, "bold"))    
+    d20_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d20", font=("evogria", 25, "bold"))    
+    d100_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d100", font=("evogria", 25, "bold"))
+    roll_dice_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="Roll Dice", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(die_pool)))
+    clear_die_pool_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="Clear Die Pool", font=("evogria", 25, "bold"), command=clear_die_pool)
+    #Bind button functions
+    d4_button.bind("<Button-1>", lambda event: update_die_pool("d4", 1))        # Left-click: +1
+    d4_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d4", -1))       # Right-click: -1
+    d4_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d4", 5))  # Shift+Left: +5
+    d4_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d4", -5)) # Shift+Right: -5
+    d6_button.bind("<Button-1>", lambda event: update_die_pool("d6", 1))        # Left-click: +1
+    d6_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d6", -1))       # Right-click: -1
+    d6_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d6", 5))  # Shift+Left: +5
+    d6_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d6", -5)) # Shift+Right: -5
+    d8_button.bind("<Button-1>", lambda event: update_die_pool("d8", 1))        # Left-click: +1
+    d8_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d8", -1))       # Right-click: -1
+    d8_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d8", 5))  # Shift+Left: +5
+    d8_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d8", -5)) # Shift+Right: -5
+    d10_button.bind("<Button-1>", lambda event: update_die_pool("d10", 1))        # Left-click: +1
+    d10_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d10", -1))       # Right-click: -1
+    d10_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d10", 5))  # Shift+Left: +5
+    d10_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d10", -5)) # Shift+Right: -5
+    d12_button.bind("<Button-1>", lambda event: update_die_pool("d12", 1))        # Left-click: +1
+    d12_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d12", -1))       # Right-click: -1
+    d12_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d12", 5))  # Shift+Left: +5
+    d12_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d12", -5)) # Shift+Right: -5
+    d20_button.bind("<Button-1>", lambda event: update_die_pool("d20", 1))        # Left-click: +1
+    d20_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d20", -1))       # Right-click: -1
+    d20_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d20", 5))  # Shift+Left: +5
+    d20_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d20", -5)) # Shift+Right: -5
+    d100_button.bind("<Button-1>", lambda event: update_die_pool("d100", 1))        # Left-click: +1
+    d100_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d100", -1))       # Right-click: -1
+    d100_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d100", 5))  # Shift+Left: +5
+    d100_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d100", -5)) # Shift+Right: -5
     #Place the dice buttons in the Dice Frame
-    d4_button.grid(row=0, column=0, padx=10, pady=10)
-    d6_button.grid(row=0, column=1, padx=10, pady=10)
-    d8_button.grid(row=1, column=0, padx=10, pady=10)
-    d10_button.grid(row=1, column=1, padx=10, pady=10)
-    d12_button.grid(row=2, column=0, padx=10, pady=10)
-    d20_button.grid(row=2, column=1, padx=10, pady=10)
-    d100_button.grid(row=3, column=0, columnspan=2, padx=10, pady=10)
-    count_label.grid(row=5,column=0, padx=10, pady=10, sticky="e")
-    count_box.grid(row=5, column=1, padx=10, pady=10)
-    dice_result_display.grid(row=4, column=0, columnspan=2, padx=5, pady=10, sticky="ew")
+    dice_frame_label.grid(row=0, columnspan=2, padx=10, pady=10)
+    d4_button.grid(row=1, column=0, padx=10, pady=10)
+    d6_button.grid(row=1, column=1, padx=10, pady=10)
+    d8_button.grid(row=2, column=0, padx=10, pady=10)
+    d10_button.grid(row=2, column=1, padx=10, pady=10)
+    d12_button.grid(row=3, column=0, padx=10, pady=10)
+    d20_button.grid(row=3, column=1, padx=10, pady=10)
+    d100_button.grid(row=4, column=0, padx=10, pady=10)
+    roll_dice_button.grid(row=4, column=1, padx=10, pady=10)
+    die_pool_display.grid(row=5, column=0, columnspan=2, padx=10, pady=10,)
+    clear_die_pool_button.grid(row=6, column=0, columnspan=2, padx=10, pady=10)
+    dice_result_display.grid(row=7, column=0, columnspan=2, padx=10, pady=10,)
 
     #Initialize variables for character generation
     character_frame = tk.Frame(window, width=400, height=600, padx=10, pady=30)
@@ -82,6 +133,8 @@ def main():
     generate_name_button.grid(row=3, column=0)
     generate_stats_button.grid(row=5, column=0)
     generate_backstory_button.grid(row=0, column=0, pady=10)
+
+
 
 
     window.mainloop()

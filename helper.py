@@ -3,12 +3,45 @@ from names import generate_name
 from backstory import generate_backstory
 from openai import AuthenticationError
 
-#Helper function for rolling all the different dice and return a result that the label can be updated with. 
-def roll_dice(die_func, count, die_name):
-    results = die_func(count)
-    if count == 1:
-        return f"Roll ({count}{die_name}): {results[0]}"
-    return f"Roll ({count}{die_name}): {results}\nTotal: {sum(results)}"
+#Dice_Map in helper to avoid circular import in constants
+DICE_MAP = {
+    "d4": dice.d4,
+    "d6": dice.d6,
+    "d8": dice.d8,
+    "d10": dice.d10,
+    "d12": dice.d12,
+    "d20": dice.d20,
+    "d100": dice.d100,
+}
+
+#Helper function for rolling all the different dice and return a result that the label can be updated with.
+def roll_dice(die_pool):
+    if not any(die_pool.values()):
+        return "Dice pool is empty!"
+    output_lines = []
+    grand_total = 0
+    for die_name, count in die_pool.items():
+        if count > 0:
+            die_func = DICE_MAP[die_name]
+            results = die_func(count)
+            grand_total += sum(results)
+            output_lines.append(f"Roll ({count}{die_name}): {results}")
+    output_lines.append(f"Total: {grand_total}")
+    return "\n".join(output_lines)
+
+def format_die_pool(dice_pool: dict[str, int]) -> str:
+    active_dice = [f"{count}{die}" for die, count in dice_pool.items() if count > 0]
+    
+    if not active_dice:
+        return "Current Die Pool: Empty"
+    
+    return f"Current Die Pool: {', '.join(active_dice)}"
+
+# def roll_dice(die_func, count, die_name):
+#     results = die_func(count)
+#     if count == 1:
+#         return f"Roll ({count}{die_name}): {results[0]}"
+#     return f"Roll ({count}{die_name}): {results}\nTotal: {sum(results)}"
 #Helper function for generating a character's name. 
 def create_name(species_entry):
     species = species_entry.get().strip().lower()
