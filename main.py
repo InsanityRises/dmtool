@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 from constants import MIN_TOTAL, MAX_TOTAL
 from helper import *
-from names import species_list
+from names import species_list, add_custom_names
 import sys
 
 
@@ -29,6 +29,79 @@ def main():
         for die in die_pool:
             die_pool[die] = 0
         die_pool_display_text.set(format_die_pool(die_pool))
+
+    #Allow users to add custom names to be in the name generation list
+    def open_add_names_popup():
+        popup = tk.Toplevel(window)
+        popup.title("Add Custom Names")
+        popup.geometry("320x280")
+        popup.resizable(False, False)
+        #Prevent user from interacting with main window while popup is open
+        popup.grab_set()
+        #Form Labels and Entries
+        tk.Label(popup, text="Species (Required):").grid(row=0, column=0, padx=10, pady=5, sticky="e")
+        popup_species_entry = tk.Entry(popup, width=20)
+        popup_species_entry.grid(row=0, column=1, padx=10, pady=5)
+
+        tk.Label(popup, text="Given Name:").grid(row=1, column=0, padx=10, pady=5, sticky="e")
+        popup_given_entry = tk.Entry(popup, width=20)
+        popup_given_entry.grid(row=1, column=1, padx=10, pady=5)
+
+        tk.Label(popup, text="Last Name:").grid(row=2, column=0, padx=10, pady=5, sticky="e")
+        popup_last_entry = tk.Entry(popup, width=20)
+        popup_last_entry.grid(row=2, column=1, padx=10, pady=5)
+
+        tk.Label(popup, text="Last Name Prefix:").grid(row=3, column=0, padx=10, pady=5, sticky="e")
+        popup_prefix_entry = tk.Entry(popup, width=20)
+        popup_prefix_entry.grid(row=3, column=1, padx=10, pady=5)
+
+        tk.Label(popup, text="Last Name Suffix:").grid(row=4, column=0, padx=10, pady=5, sticky="e")
+        popup_suffix_entry = tk.Entry(popup, width=20)
+        popup_suffix_entry.grid(row=4, column=1, padx=10, pady=5)
+        # Status / Error label if species is missing
+        popup_status_label = tk.Label(popup, text="", fg="red")
+        popup_status_label.grid(row=5, column=0, columnspan=2, pady=5)
+
+        def on_submit():
+            species_val = popup_species_entry.get().strip()
+            #Validation: Species is required!
+            if not species_val:
+                popup_status_label.config(text="Species name is required!")
+                return
+
+            #Get Optional Values (pass None if blank)
+            given_val = popup_given_entry.get().strip() or None
+            last_val = popup_last_entry.get().strip() or None
+            prefix_val = popup_prefix_entry.get().strip() or None
+            suffix_val = popup_suffix_entry.get().strip() or None
+
+            #Check if it's a new species to add
+            is_new_species = species_val not in species_list
+
+            if is_new_species:
+                has_given = bool(given_val)
+                has_last = bool(last_val)
+                has_compound = bool(prefix_val and suffix_val)
+
+                if not has_given:
+                    popup_status_label.config(text="New species requires a Given Name!")
+                    return
+
+                if not (has_last or has_compound):
+                    popup_status_label.config(text="New species requires a Last Name OR Prefix & Suffix!")
+                    return
+
+            #Call backend functions
+            add_custom_names(species=species_val, given_name=given_val, last_name=last_val, prefix=prefix_val, suffix=suffix_val)
+            #Update Species list
+            species_entry["values"] = species_list
+            #Close popup window
+            popup.destroy()
+        #Create Frame
+        popup_btn_frame = tk.Frame(popup)
+        popup_btn_frame.grid(row=6, column=0, columnspan=2, pady=10)
+        tk.Button(popup_btn_frame, text="Save", width=10, command=on_submit).pack(side="left", padx=5)
+        tk.Button(popup_btn_frame, text="Cancel", width=10, command=popup.destroy).pack(side="left", padx=5)
 
     #Initialize right_click to account for OS differences.
     RIGHT_CLICK = "<Button-2>" if sys.platform == "darwin" else "<Button-3>"
@@ -120,20 +193,22 @@ def main():
     stats_benchmark.grid(row=4, column=1, padx=10, pady=40)
     stats_result_text = tk.StringVar(value="Stats show here:")
     stats_result_label = tk.Label(character_frame, textvariable=stats_result_text, anchor="w", justify="left", wraplength=250)
-    stats_result_label.grid(row=5, column=1, padx=10, pady=40)
+    stats_result_label.grid(row=5, column=1, padx=10, pady=40)    
     backstory_result_text = tk.StringVar(value="Backstory")
     backstory_result_label = tk.Label(backstory_frame, textvariable=backstory_result_text, wraplength=350, justify="left", anchor="w")
     backstory_result_label.grid(row=1, column=0, padx=10, pady=10)
+    
 
     #Initialize button for Generating Characters
     generate_name_button = tk.Button(character_frame, width=20, height=3, bg="#94c5dd", text="Generate Name", font=("evogria", 25, "bold"), command=lambda: species_result_text.set(create_name(species_entry)))
     generate_stats_button = tk.Button(character_frame, width=20, height=3, bg="#94c5dd", text="Generate Ability Scores", font=("evoria", 25, "bold"), command=lambda: stats_result_text.set(generate_stats(stats_benchmark)))
+    add_names_button = tk.Button(character_frame, text="Add Custom Names", command=open_add_names_popup)
     generate_backstory_button = tk.Button(backstory_frame, width=20, height=3, bg="#94c5dd", text="Generate Backstory", font=("evoria", 25, "bold"),command=lambda: create_backstory(window, species_entry, species_result_text, backstory_result_text))
     #Place buttons for Generating Characters
     generate_name_button.grid(row=3, column=0)
     generate_stats_button.grid(row=5, column=0)
+    add_names_button.grid(row=6, column=0, columnspan=2)
     generate_backstory_button.grid(row=0, column=0, pady=10)
-
 
 
 

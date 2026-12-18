@@ -1,5 +1,7 @@
 import random
 import json
+import re
+import textwrap
 
 with open("names.json", "r", encoding="utf-8") as file:
     data = json.load(file)
@@ -34,7 +36,10 @@ def generate_name(species):
         return f"{first_name.capitalize()} {last_name}"
 
     # Normal case: check if species uses compound prefix/suffix (Elf/Dwarf/Halfling/Orc) or a flat list (Human)
-    if "prefixes" in species_data:
+    has_compound = bool(species_data.get("prefixes") and species_data.get("suffixes"))
+    has_flat = bool(species_data.get("last_names"))
+
+    if has_compound:
         prefix = random.choice(species_data["prefixes"])
         suffix = random.choice(species_data["suffixes"])
         last_name = prefix.capitalize() + suffix.lower()
@@ -42,3 +47,48 @@ def generate_name(species):
         last_name = random.choice(species_data["last_names"]).capitalize()
 
     return f"{first_name.capitalize()} {last_name}"
+
+def add_custom_names(species, given_name=None, last_name=None, prefix=None, suffix=None):
+    global species_list
+    species_key = species.strip().lower()
+    if species_key not in data["species"]:
+        data["species"][species_key] = {"given_names": [], "last_names": [], "prefixes": [], "suffixes": []}
+    add_if_unique(given_name, data["species"][species_key]["given_names"])   
+    add_if_unique(last_name, data["species"][species_key]["last_names"])   
+    add_if_unique(prefix, data["species"][species_key]["prefixes"])
+    add_if_unique(suffix, data["species"][species_key]["suffixes"])
+    species_list.clear()
+    species_list.extend([s for s in data["species"].keys() if s != "special"])
+    write_wrapped_json(data, "names.json")
+
+
+def add_if_unique(name, target_list):
+    if name:
+        cleaned_name = name.strip().lower()
+        if cleaned_name and cleaned_name not in target_list:
+            target_list.append(cleaned_name)
+    
+def write_wrapped_json(data, filepath, max_width=120):
+    raw_json = json.dumps(data, indent=4, ensure_ascii=False)
+
+    def wrap_list(match):
+        content = match.group(1).strip()
+        #If the llist is empty, keep it as []
+        if not content:
+            return "[]"
+
+        #Collapse all inner whitespace into clean comma-separated items
+        items_str = " ".join(content.split())
+
+        #If the entire list fits on one line within max_width, keep it on one line
+        if len(items_str) <= max_width:
+            return f"[{items_str}]"
+
+        #Otherwise wrap items at max_width with nice indentation
+        #12 spaces matches standard JSON depth inside species/keys
+        wrapped = textwrap.fill(items_str, width=max_width, initial_indent="               ", subsequent_indent="               ")
+        return f"[\n{wrapped}\n]"
+    # Regex matches any list of strings/numbers/booleans (no nested dicts/lists)
+    wrapped_json = re.sub(r'\[\s*([^\[\]\{\}]*?)\s*\]', wrap_list, raw_json)
+    with open(filepath, "w", encoding="utf-8") as file:
+        file.write(wrapped_json)

@@ -45,6 +45,6 @@ Roadmap
 
     [x] Interactive dice pool interface
 
-    [ ] In-app editing for names.json
+    [x] In-app editing for names.json
 
     [ ] Animated/physics-based dice rolls
