@@ -43,7 +43,7 @@ Roadmap
 
     [x] AI-powered character backstory generation
 
-    [ ] Interactive dice pool interface
+    [x] Interactive dice pool interface
 
     [ ] In-app editing for names.json
 
