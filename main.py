@@ -1,10 +1,12 @@
 import dice
 import tkinter as tk
+import tkinter.font as tkfont
 from tkinter import ttk
-from constants import MIN_TOTAL, MAX_TOTAL
+from constants import MIN_TOTAL, MAX_TOTAL, FONT_BODY, FONT_BUTTON, FONT_HEADER, FONT_TITLE
 from helper import *
 from names import species_list, add_custom_names
 import sys
+from menu_bar import create_menu
 
 
 
@@ -18,6 +20,8 @@ def main():
     window.columnconfigure(4, weight=1)
     window.rowconfigure(0, weight=1)
     window.rowconfigure(2, weight=1)
+    #Create a Menu
+    create_menu(window)
 
     #Function to update die pool per click. 
     def update_die_pool(die: str, amount: int):
@@ -34,7 +38,12 @@ def main():
     def open_add_names_popup():
         popup = tk.Toplevel(window)
         popup.title("Add Custom Names")
-        popup.geometry("320x280")
+        width = 320
+        height = 280
+        window.update_idletasks()
+        x = window.winfo_rootx() + (window.winfo_width() // 2) - (width // 2)
+        y = window.winfo_rooty() + (window.winfo_height() // 2) - (height // 2)
+        popup.geometry(f"{width}x{height}+{x}+{y}")
         popup.resizable(False, False)
         #Prevent user from interacting with main window while popup is open
         popup.grab_set()
@@ -108,24 +117,24 @@ def main():
     SHIFT_RIGHT_CLICK = "<Shift-Button-2>" if sys.platform == "darwin" else "<Shift-Button-3>"
 
     #Initialize variables for the dice frame all the dice buttons and results will go to. 
-    dice_frame = tk.Frame(window, width=400, height=600, padx=10, pady=30)
+    dice_frame = tk.LabelFrame(window, text="Dice Controls", labelanchor="n", font=(FONT_TITLE), width=400, height=700, padx=10, pady=30)
     dice_frame.grid_propagate(False)
     dice_frame.grid(row=1, column=1, padx=10, pady=10)
-    dice_frame_label = tk.Label(dice_frame, text="Click a die button to add die to die pool. Click 'Roll Dice' to roll the die pool.", wraplength=275)
+    dice_frame_label = tk.Label(dice_frame, text="Click a die button to add die to die pool. Click 'Roll Dice' to roll the die pool.", wraplength=300, font=(FONT_BODY))
     die_pool = {"d4": 0, "d6": 0, "d8": 0, "d10": 0, "d12": 0, "d20": 0, "d100": 0}
     die_pool_display_text = tk.StringVar(value="Current Die Pool: Empty")
     die_pool_display = tk.Label(dice_frame, textvariable=die_pool_display_text, wraplength=200, justify="center", bg="#e0e0e0", fg="black")
     dice_result_text = tk.StringVar(value="Roll result here:")
     dice_result_display = tk.Label(dice_frame, textvariable=dice_result_text, width=30, justify="center", bg="#94c5dd", fg="black")
-    d4_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d4", font=("evogria", 25, "bold"))    
-    d6_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d6", font=("evogria", 25, "bold"))    
-    d8_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d8", font=("evogria", 25, "bold"))    
-    d10_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d10", font=("evogria", 25, "bold"))    
-    d12_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d12", font=("evogria", 25, "bold"))    
-    d20_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d20", font=("evogria", 25, "bold"))    
-    d100_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="d100", font=("evogria", 25, "bold"))
-    roll_dice_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="Roll Dice", font=("evogria", 25, "bold"), command=lambda: dice_result_text.set(roll_dice(die_pool)))
-    clear_die_pool_button = tk.Button(dice_frame, width=20, height=3, fg="black", bg="#94c5dd", text="Clear Die Pool", font=("evogria", 25, "bold"), command=clear_die_pool)
+    d4_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d4", font=(FONT_BUTTON))    
+    d6_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d6", font=(FONT_BUTTON))    
+    d8_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d8", font=(FONT_BUTTON))    
+    d10_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d10", font=(FONT_BUTTON))    
+    d12_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d12", font=(FONT_BUTTON))    
+    d20_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d20", font=(FONT_BUTTON))    
+    d100_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d100", font=(FONT_BUTTON))
+    roll_dice_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="Roll\nDice", font=(FONT_BUTTON), command=lambda: dice_result_text.set(roll_dice(die_pool)))
+    clear_die_pool_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="Clear\nDice Pool", font=(FONT_BUTTON), command=clear_die_pool)
     #Bind button functions
     d4_button.bind("<Button-1>", lambda event: update_die_pool("d4", 1))        # Left-click: +1
     d4_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d4", -1))       # Right-click: -1
@@ -170,26 +179,26 @@ def main():
     dice_result_display.grid(row=7, column=0, columnspan=2, padx=10, pady=10,)
 
     #Initialize variables for character generation
-    character_frame = tk.Frame(window, width=400, height=600, padx=10, pady=30)
+    character_frame = tk.LabelFrame(window, text="Character Generation", labelanchor="n", font=(FONT_TITLE), width=400, height=700, padx=10, pady=30)
     character_frame.grid_propagate(False)
     character_frame.grid(row=1, column=2, padx=10, pady=10)
     character_frame.rowconfigure(0, weight=1)
     character_frame.rowconfigure(6, weight=1)
-    backstory_frame = tk.Frame(window, width=400, height=600, padx=10, pady=30)
+    backstory_frame = tk.LabelFrame(window, text="Backstory", labelanchor="n", font=(FONT_TITLE), width=400, height=700, padx=10, pady=30)
     backstory_frame.grid_propagate(False)
     backstory_frame.grid(row=1, column=3,padx=10, pady=10)
     backstory_frame.columnconfigure(0, weight=1)
-    species_label = tk.Label(character_frame, text="Please enter species:", justify="center", bg="#94c5dd")
+    species_label = tk.Label(character_frame, text="Please enter species:", justify="center", bg="#94c5dd", font=FONT_BODY)
     species_label.grid(row=1, column=0, padx=10, pady=40)
     selected_species = tk.StringVar(value="human")
-    species_entry = ttk.Combobox(character_frame, textvariable=selected_species, values=species_list, state="readonly")
+    species_entry = ttk.Combobox(character_frame, textvariable=selected_species, values=species_list, state="readonly", font=(FONT_BODY), width=15)
     species_entry.grid(row=1, column=1, padx=10, pady=40)
     species_result_text = tk.StringVar(value="Name Shows here:")
-    species_result_label = tk.Label(character_frame, textvariable=species_result_text)
+    species_result_label = tk.Label(character_frame, textvariable=species_result_text, font=FONT_BODY)
     species_result_label.grid(row=3, column=1, padx=10, pady=40)    
-    benchmark_label = tk.Label(character_frame, text="Please enter minimum total for the sum of all stats:", bg="#94c5dd", justify="center", wraplength=130)
+    benchmark_label = tk.Label(character_frame, text="Please enter minimum total for the sum of all stats:", bg="#94c5dd", justify="center", wraplength=130, font=FONT_BODY, width=15)
     benchmark_label.grid(row=4, column=0, padx=10, pady=40)
-    stats_benchmark = tk.Spinbox(character_frame, from_=MIN_TOTAL, to_=MAX_TOTAL, increment=1)
+    stats_benchmark = tk.Spinbox(character_frame, from_=MIN_TOTAL, to_=MAX_TOTAL-20, increment=1, font=FONT_BODY, width=5)
     stats_benchmark.grid(row=4, column=1, padx=10, pady=40)
     stats_result_text = tk.StringVar(value="Stats show here:")
     stats_result_label = tk.Label(character_frame, textvariable=stats_result_text, anchor="w", justify="left", wraplength=250)
@@ -200,10 +209,10 @@ def main():
     
 
     #Initialize button for Generating Characters
-    generate_name_button = tk.Button(character_frame, width=20, height=3, bg="#94c5dd", text="Generate Name", font=("evogria", 25, "bold"), command=lambda: species_result_text.set(create_name(species_entry)))
-    generate_stats_button = tk.Button(character_frame, width=20, height=3, bg="#94c5dd", text="Generate Ability Scores", font=("evoria", 25, "bold"), command=lambda: stats_result_text.set(generate_stats(stats_benchmark)))
-    add_names_button = tk.Button(character_frame, text="Add Custom Names", command=open_add_names_popup)
-    generate_backstory_button = tk.Button(backstory_frame, width=20, height=3, bg="#94c5dd", text="Generate Backstory", font=("evoria", 25, "bold"),command=lambda: create_backstory(window, species_entry, species_result_text, backstory_result_text))
+    generate_name_button = tk.Button(character_frame, width=15, height=3, bg="#94c5dd", text="Generate\nName", font=(FONT_BUTTON), command=lambda: species_result_text.set(create_name(species_entry)))
+    generate_stats_button = tk.Button(character_frame, width=15, height=3, bg="#94c5dd", text="Generate\nAbility Scores", font=(FONT_BUTTON), command=lambda: stats_result_text.set(generate_stats(stats_benchmark)))
+    add_names_button = tk.Button(character_frame, text="Add Custom Names", command=open_add_names_popup, font=FONT_BUTTON, bg="#94c5dd", fg="black")
+    generate_backstory_button = tk.Button(backstory_frame, width=15, height=3, bg="#94c5dd", text="Generate Backstory", font=(FONT_BUTTON),command=lambda: create_backstory(window, species_entry, species_result_text, backstory_result_text))
     #Place buttons for Generating Characters
     generate_name_button.grid(row=3, column=0)
     generate_stats_button.grid(row=5, column=0)

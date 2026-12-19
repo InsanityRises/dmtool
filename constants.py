@@ -1,3 +1,29 @@
 STATS = ["str", "con", "dex", "wis", "int", "cha"]
 MIN_TOTAL = len(STATS) * 3
 MAX_TOTAL = len(STATS) * 18
+FONT_FAMILY = "Evogria"
+FONT_TITLE = (FONT_FAMILY, 18, "bold")
+FONT_HEADER = (FONT_FAMILY, 12, "bold")
+FONT_BODY = (FONT_FAMILY, 11)
+FONT_BUTTON = (FONT_FAMILY, 10)
+
+CONTROLS_AND_SHORTCUTS = """\
+Dice Controls:
+- Left-Click: Add 1 die to the pool.
+- Right-Click: Remove 1 die from the pool.
+- Shift + Left-Click: Add 5 dice to the pool.
+- Shift + Right-Click: Remove 5 dice from the pool.
+- Roll Dice: Roll all dice currently in the pool.
+- Clear Dice Pool: Reset all dice counts to zero.
+
+Character Controls:
+- Select Species: Choose a species for your character (loaded from names.json).
+- Generate Name: Generates a random name for the selected species.
+- Minimum Total: The minimum sum required across all rolled ability scores.
+    Note: Very high values may cause delays. The interface caps the selector at 88, 
+    but you can manually enter values up to the absolute maximum (108).
+- Generate Ability Scores: Rolls ability scores repeatedly until meeting the minimum total.
+- Add Custom Names: Add custom species or name parts to names.json.
+- Generate Backstory (requires API key): Connects to OpenRouter to generate a concise, 
+    three-paragraph backstory for your character.
+"""
