@@ -1,295 +1,155 @@
 {
     "species": {
-        "elf": {
+        "dragonborn": {
             "given_names": [
-                "ascal", "nesterin", "ryfon", "onvyr", "aeson", "silvyr",
-               "aymer", "reluraun", "ilrune", "tanyth", "sundamar", "navarre",
-               "aimon", "elmar", "vuduin", "ilbryen", "khiiral", "aymar",
-               "elmon", "naeryndam", "avourel", "illithor", "merith", "folre",
-               "iliphar", "jassin", "elre", "lithoniel", "sariandi", "namys",
-               "solana", "ayla", "anhaern", "alais", "geminara", "gaelira",
-               "laamtora", "baerinda", "sorisana", "radelia", "ilmadia",
-               "syndra", "nuovis", "rophalin", "clanire", "ialantha", "caeda",
-               "lensa", "lenna", "vanya", "nyana", "thaciona", "alyndra",
-               "kiran", "kai", "bryn", "ava", "aelar", "amrynn", "aravel",
-               "calen", "elara", "faelan", "galinndan", "iloris", "keyleth",
-               "lillith", "marian", "quarion", "ravan", "sylas", "thalia",
-               "valanthe", "xanaphia", "zephyr", "aerin", "elyon", "faen"
+               "adrik", "akra", "arashik", "balasar", "balen", "belzeran", "bharash", "biri", "caedan", "daar", "donaar", "drakan", "drakon", "elzor", "farideh", "fendur", "garuk", "ghedor", "goran", "haldor", "harann", "havilar", "heshar",
+               "ignis", "jax", "jheri", "kalador", "kava", "khalan", "korinn", "kriv", "kryx", "lorak", "malakor", "medrash", "mehen", "mishann", "morgath", "nadarr", "nala", "narkon", "norix", "orash", "pandjed", "patrin", "paxor",
+               "perra", "pyrak", "qelrik", "raiann", "rashan", "rax", "rhogar", "sargon", "shamash", "shedinn", "solor", "sora", "surina", "tarhun", "tarkon", "thava", "torinn", "tyran", "ula", "valdor", "vondash", "vrak", "xarek", "xarok",
+               "yulor", "zarkon", "zephrak"
 ],
-            "last_names": [],
-            "prefixes": [
-                "ian", "yin", "ola", "iar", "leon", "dae", "cha", "kel", "pam",
-               "end", "row", "quis", "fen", "xyr", "roka", "sylx", "shag",
-               "far", "urit", "phi", "olo", "olab", "daf", "ume", "en", "gen",
-               "hern", "farn", "perg", "ven", "cra", "leo", "ilisan", "rav",
-               "yel", "fae", "day", "balg", "car", "vat", "shab", "mag", "lune",
-               "wyn", "bal", "traqir", "raval", "wran", "ralo", "inaha", "glyn",
-               "va", "tris", "pet", "mork"
+            "last_names": [
+               "alvashar", "bravanion", "calidrax", "clethtinthiallor", "daardendrian", "delmirev", "drachedandion", "drakandor", "fenkenkabradon", "fyrkash", "gorathen", "haldraxis", "ignathes", "kalidrax", "kepeshkmolik", "kerrhylon",
+               "kimbatuul", "linxakasendalor", "morvathis", "myastan", "nemmonis", "nerixian", "norixius", "ophihtalajiir", "orakhis", "prexijandilin", "pyraxor", "qeldrakon", "raxandor", "sarkandil", "shestendeliath", "torkhanis",
+               "turnuroth", "valkandor", "varathis", "verthisathurgiesh", "xarkhanis", "yarjerit", "yuldrandor", "zarathis"
 ],
-            "suffixes": [
-                "kas", "yarus", "valur", "kian", "na", "ala", "bella", "eris",
-               "menor", "aer", "i", "nala", "arin", "atra", "ra", "lee",
-               "rieth", "lyn", "alim", "eiros", "en", "umal", "fir", "ran",
-               "eros", "iel", "wraek", "petor", "moira", "elis", "golor",
-               "ella", "lana", "can", "ro", "doral", "akas", "xalim", "myar",
-               "oris", "anise", "sys", "iros", "di", "tris", "elle", "amin",
-               "ralei", "xisys", "rice", "jyre", "quinal", "fina", "rora",
-               "alyn"
-]
+            "prefixes": [],
+            "suffixes": []
         },
         "dwarf": {
             "given_names": [
-                "vulmon", "zentha", "roshia", "byron", "brennen", "frederick",
-               "harvey", "reed", "baern", "balin", "bardryn", "brottor",
-               "bruenor", "dain", "darrak", "delg", "dona", "durnik", "eberk",
-               "einkil", "fargrim", "flint", "gardain", "gimstok", "gimli",
-               "harbek", "helga", "hlin", "kildrak", "krag", "morgran", "orsik",
-               "oskar", "rangrim", "rurik", "sannl", "storvir", "taklinn",
-               "thardin", "thoradin", "thorin", "torgga", "torin", "urdan",
-               "vondal", "whurdur", "yurgik", "bhalir", "bruni", "dolg",
-               "dwalin", "frerin", "fundin", "gloin", "gror", "khorik", "nori",
-               "thrain", "thror", "barind", "drak", "gorim", "kraglin",
-               "murnik", "orik", "skalg", "thrum", "vagan", "aldor", "dronik",
-               "garn", "korgan", "rogar", "thorgik", "vorn"
+               "aldor", "baern", "balin", "bardryn", "barind", "bhalir", "brennen", "brottor", "bruenor", "bruni", "byron", "dain", "darrak", "delg", "dolg", "dona", "drak", "dronik", "durnik", "dwalin", "eberk", "einkil", "fargrim",
+               "flint", "frederick", "frerin", "fundin", "gardain", "garn", "gimli", "gimstok", "gloin", "gorim", "gror", "harbek", "harvey", "helga", "hlin", "khorik", "kildrak", "korgan", "krag", "kraglin", "morgran", "murnik", "nori",
+               "orik", "orsik", "oskar", "rangrim", "reed", "rogar", "roshia", "rurik", "sannl", "skalg", "storvir", "taklinn", "thardin", "thoradin", "thorgik", "thorin", "thrain", "thror", "thrum", "torgga", "torin", "urdan", "vagan",
+               "vondal", "vorn", "vulmon", "whurdur", "yurgik", "zentha"
 ],
             "last_names": [],
             "prefixes": [
-                "blazing", "ruby", "grumble", "bristle", "sapphire", "horn",
-               "iron", "bright", "mine", "brown", "smelt", "dragon", "grim",
-               "great", "flask", "marble", "long", "battle", "bone", "snow",
-               "bottle", "dark", "brew", "beast", "ice", "cask", "deep",
-               "anvil", "heavy", "frost"
+               "anvil", "battle", "beast", "blazing", "bone", "bottle", "brew", "bright", "bristle", "brown", "cask", "dark", "deep", "dragon", "flask", "frost", "great", "grim", "grumble", "heavy", "horn", "ice", "iron", "long", "marble",
+               "mine", "ruby", "sapphire", "smelt", "snow"
 ],
             "suffixes": [
-                "grog", "mail", "buckle", "basher", "shield", "hid", "bringer",
-               "mane", "bane", "fall", "view", "axe", "bow", "flayer", "pike",
-               "sunder", "belly", "branch", "brewer", "spine", "helm", "master",
-               "steel", "mantle", "iron", "stone", "hammer", "forge", "beard",
-               "grip"
+               "axe", "bane", "basher", "beard", "belly", "bow", "branch", "brewer", "bringer", "buckle", "fall", "flayer", "forge", "grip", "grog", "hammer", "helm", "hid", "iron", "mail", "mane", "mantle", "master", "pike", "shield",
+               "spine", "steel", "stone", "sunder", "view"
+]
+        },
+        "elf": {
+            "given_names": [
+               "aelar", "aerin", "aeson", "aimon", "alais", "alyndra", "amrynn", "anhaern", "aravel", "ascal", "ava", "avourel", "ayla", "aymar", "aymer", "baerinda", "bryn", "caeda", "calen", "clanire", "elara", "elmar", "elmon", "elre",
+               "elyon", "faelan", "faen", "folre", "gaelira", "galinndan", "geminara", "ialantha", "ilbryen", "iliphar", "illithor", "ilmadia", "iloris", "ilrune", "jassin", "kai", "keyleth", "khiiral", "kiran", "laamtora", "lenna",
+               "lensa", "lillith", "lithoniel", "marian", "merith", "naeryndam", "namys", "navarre", "nesterin", "nuovis", "nyana", "onvyr", "quarion", "radelia", "ravan", "reluraun", "rophalin", "ryfon", "sariandi", "silvyr", "solana",
+               "sorisana", "sundamar", "sylas", "syndra", "tanyth", "thaciona", "thalia", "valanthe", "vanya", "vuduin", "xanaphia", "zephyr"
+],
+            "last_names": [],
+            "prefixes": [
+               "bal", "balg", "car", "cha", "cra", "dae", "daf", "day", "en", "end", "fae", "far", "farn", "fen", "gen", "glyn", "hern", "ian", "iar", "ilisan", "inaha", "kel", "leo", "leon", "lune", "mag", "mork", "ola", "olab", "olo",
+               "pam", "perg", "pet", "phi", "quis", "ralo", "rav", "raval", "roka", "row", "shab", "shag", "sylx", "traqir", "tris", "ume", "urit", "va", "vat", "ven", "wran", "wyn", "xyr", "yel", "yin"
+],
+            "suffixes": [
+               "aer", "akas", "ala", "alim", "alyn", "amin", "anise", "arin", "atra", "bella", "can", "di", "doral", "eiros", "elis", "ella", "elle", "en", "eris", "eros", "fina", "fir", "golor", "i", "iel", "iros", "jyre", "kas", "kian",
+               "lana", "lee", "lyn", "menor", "moira", "myar", "na", "nala", "oris", "petor", "quinal", "ra", "ralei", "ran", "rice", "rieth", "ro", "rora", "sys", "tris", "umal", "valur", "wraek", "xalim", "xisys", "yarus"
+]
+        },
+        "gnome": {
+            "given_names": [
+               "alston", "alvyn", "barnaby", "bimpnottin", "boddy", "boddynock", "breena", "brocc", "burgell", "caramip", "carlilin", "clank", "cog", "dimble", "dobb", "dodd", "donella", "duvamil", "eldrick", "ella", "ellyjobell",
+               "ellywick", "erky", "fenrick", "finch", "fizz", "fizzwick", "fonkin", "frug", "gerbo", "gimble", "glim", "hob", "jebeddo", "kellen", "kibble", "lilli", "loopmottin", "mardnab", "namfoodle", "nib", "nissa", "nyx", "oda",
+               "orla", "orryn", "panana", "pax", "pip", "podd", "puddle", "quill", "ratchet", "roondar", "roywyn", "seebo", "shamil", "sindri", "skitter", "snicker", "snilloc", "spindle", "sprocket", "tana", "tink", "twimble", "warryn",
+               "waywocket", "widget", "wimble", "wobbly", "wrenn", "zanna", "zook"
+],
+            "last_names": [],
+            "prefixes": [
+               "badger", "bramble", "brass", "bright", "burrow", "chatter", "clatter", "clock", "cog", "copper", "craft", "dapper", "fizzle", "flint", "gear", "gold", "iron", "moss", "nimble", "pocket", "quick", "silver", "spark",
+               "spindle", "spring", "sprocket", "thistle", "tinker", "trick", "whistle"
+],
+            "suffixes": [
+               "bell", "bobbin", "bolt", "button", "chuckle", "clank", "cog", "crank", "flint", "foot", "gadget", "gauge", "gimble", "kettle", "lever", "lock", "patch", "pipe", "pocket", "screw", "spark", "spigot", "spindle", "spring",
+               "tinker", "wheel", "whistle", "wick", "wire", "wrench"
+]
+        },
+        "goblin": {
+            "given_names": [
+               "baa", "blix", "bog", "brak", "chort", "clot", "crust", "dink", "droop", "fang", "farn", "fleabite", "fret", "glix", "glob", "gnarl", "grax", "grip", "grit", "gromlet", "grub", "gub", "hack", "hook", "itch", "jaw", "jerk",
+               "krag", "krag", "krik", "kroat", "lurk", "midge", "muck", "nip", "nix", "nork", "plink", "prik", "puck", "rash", "runt", "scab", "scrag", "scree", "shrew", "skag", "skrap", "skulk", "slit", "slug", "smack", "smear", "snag",
+               "snot", "snout", "spit", "spurt", "squint", "stab", "stank", "tick", "titch", "toad", "twig", "vark", "wart", "wiggle", "wreck", "yark", "yolk", "zag", "zib", "zing", "zix"
+],
+            "last_names": [],
+            "prefixes": [
+               "bite", "bog", "bone", "dirt", "dung", "fang", "flea", "grease", "grub", "itch", "muck", "mud", "rat", "rot", "scab", "scrap", "skag", "slag", "slime", "smudge", "snag", "snot", "sour", "spit", "spite", "toad", "trash",
+               "wart", "weasel", "worm"
+],
+            "suffixes": [
+               "back", "bag", "belly", "biter", "breath", "bucket", "chew", "chin", "claw", "ear", "eye", "finger", "foot", "hide", "knuckle", "lick", "nose", "poker", "pot", "pouch", "rag", "rib", "shank", "skin", "snout", "squeezer",
+               "stick", "tail", "tongue", "tooth"
 ]
         },
         "halfling": {
             "given_names": [
-                "sammy", "daisy", "maisy", "clem", "reed", "glen", "rory",
-               "bryn", "blake", "blair", "ash", "chloe", "emma", "jodie",
-               "jane", "jessa", "harriet", "caleb", "adam", "joel", "brook",
-               "carol", "leslie", "alton", "ander", "bree", "callie", "corrin",
-               "eidon", "eldon", "euphemia", "finnick", "garret", "kithri",
-               "lavinia", "lidda", "lyle", "merric", "milo", "ned", "osborn",
-               "perrin", "poppy", "rosie", "seraphina", "shaena", "tilly",
-               "trym", "verna", "wellby", "willow", "barnaby", "barty", "cora",
-               "drogo", "elora", "ferdy", "fudo", "gilly", "jasper", "marigold",
-               "nob", "oddo", "pippin", "robin", "sancho", "tate", "tobias",
-               "wendel", "willy", "bell", "bobo", "fay"
+               "adam", "alton", "ander", "ash", "barnaby", "barty", "bell", "blair", "blake", "bobo", "bree", "brook", "bryn", "caleb", "callie", "carol", "chloe", "clem", "cora", "corrin", "daisy", "drogo", "eidon", "eldon", "elora",
+               "emma", "euphemia", "fay", "ferdy", "finnick", "fudo", "garret", "gilly", "glen", "harriet", "jane", "jasper", "jessa", "jodie", "joel", "kithri", "lavinia", "leslie", "lidda", "lyle", "maisy", "marigold", "merric", "milo",
+               "ned", "nob", "oddo", "osborn", "perrin", "pippin", "poppy", "reed", "robin", "rory", "rosie", "sammy", "sancho", "seraphina", "shaena", "tate", "tilly", "tobias", "trym", "verna", "wellby", "wendel", "willow", "willy"
 ],
             "last_names": [],
             "prefixes": [
-                "apple", "brush", "copper", "green", "under", "swift", "warm",
-               "hill", "tea", "sweet", "good", "fern", "butter", "river",
-               "clover", "bright", "proud", "shadow", "toad", "willow",
-               "hearth", "wild", "sun", "soft", "bramble", "moss", "honey",
-               "short", "berry", "quick"
+               "apple", "berry", "bramble", "bright", "brush", "butter", "clover", "copper", "fern", "good", "green", "hearth", "hill", "honey", "moss", "proud", "quick", "river", "shadow", "short", "soft", "sun", "sweet", "swift", "tea",
+               "toad", "under", "warm", "wild", "willow"
 ],
             "suffixes": [
-                "bottle", "brook", "burrow", "foot", "gather", "kettle", "leaf",
-               "meadow", "patch", "thorn", "barrel", "wood", "water", "blossom",
-               "whistle", "hill", "toes", "cup", "vale", "grove", "weaver",
-               "step", "down", "garden", "field", "pouch", "bottom", "bough",
-               "song", "wick"
+               "barrel", "blossom", "bottle", "bottom", "bough", "brook", "burrow", "cup", "down", "field", "foot", "garden", "gather", "grove", "hill", "kettle", "leaf", "meadow", "patch", "pouch", "song", "step", "thorn", "toes", "vale",
+               "water", "weaver", "whistle", "wick", "wood"
 ]
         },
         "human": {
             "given_names": [
-                "henry", "edward", "thomas", "caleb", "adam", "apollo",
-               "terrell", "gilberto", "brentley", "fisher", "brandon", "harvey",
-               "zac", "charles", "joel", "mike", "byron", "bryan", "camryn",
-               "jagger", "frederick", "daniel", "aidan", "jonathan", "kaeden",
-               "kian", "roger", "brennen", "deandre", "brook", "carol", "jaden",
-               "sammy", "tyler", "leslie", "blake", "blair", "glen", "clem",
-               "ashley", "reed", "gabe", "rory", "ash", "kiran", "ashton",
-               "kai", "chloe", "isabel", "emilia", "eloise", "julia", "isis",
-               "averi", "marisol", "bryn", "corinne", "daisy", "keira", "emma",
-               "jodie", "yasmin", "analia", "jane", "jessa", "francesca",
-               "maisy", "chelsea", "sophia", "harriet", "georgina", "madyson",
-               "esther", "paityn", "adley", "leilani", "ava", "ryo", "navarre"
+               "adam", "adley", "aidan", "analia", "apollo", "ash", "ashley", "ashton", "ava", "averi", "blair", "blake", "brandon", "brennen", "brentley", "brook", "bryan", "bryn", "byron", "caleb", "camryn", "carol", "charles", "chelsea",
+               "chloe", "clem", "corinne", "daisy", "daniel", "deandre", "edward", "eloise", "emilia", "emma", "esther", "fisher", "francesca", "frederick", "gabe", "georgina", "gilberto", "glen", "harriet", "harvey", "henry", "isabel",
+               "isis", "jaden", "jagger", "jane", "jessa", "jodie", "joel", "jonathan", "julia", "kaeden", "kai", "keira", "kian", "kiran", "leilani", "leslie", "madyson", "maisy", "marisol", "mike", "navarre", "paityn", "reed", "roger",
+               "rory", "ryo", "sammy", "sophia", "terrell", "thomas", "tyler", "yasmin", "zac"
 ],
             "last_names": [
-                "bell", "walker", "dean", "williams", "phillips", "cannon",
-               "weaver", "donovan", "burks", "reilly", "gill", "ellis", "byrne",
-               "mills", "holland", "ewing", "herman", "adkins", "russell",
-               "rodriguez", "parry", "harrison", "baker", "chambers",
-               "martinez", "reeves", "cantrell", "curry", "hinton", "ross",
-               "dawson", "hall", "wright", "read", "gay", "leonard", "patrick",
-               "riggs", "aguirre", "morgan", "clark", "hunter", "smith",
-               "barrett", "mason", "hines", "simmons", "orr", "lott",
-               "mcdonald", "cook", "willis", "john", "moses", "watson",
-               "robles", "hicks", "valenzuela", "bennett", "young", "lane",
-               "cooke", "macias", "briggs", "cleveland", "chan", "parker",
-               "robertson", "andrews", "george", "lloyd", "david", "burnett",
-               "leblanc", "mitchell", "barton", "cooper", "tanner", "farmer",
-               "carpenter", "butcher", "judge", "barber", "miller", "trader",
-               "marshal", "fiddler", "jouster", "jester", "taylor", "glover",
-               "chandler", "buckler", "abbot", "archer", "bailey", "barker",
-               "bishop", "brewer", "carter", "chamberlain", "draper", "fisher",
-               "fuller", "gardiner", "goldsmith", "luther", "merchant",
-               "messenger", "reeve", "roper", "sadler", "sawyer", "sexton",
-               "schumaker", "slater", "tapper", "turner", "ward", "webster",
-               "woodward", "coleman", "fletcher", "hooper"
+               "abbot", "adkins", "aguirre", "andrews", "archer", "bailey", "baker", "barber", "barker", "barrett", "barton", "bell", "bennett", "bishop", "brewer", "briggs", "buckler", "burks", "burnett", "butcher", "byrne", "cannon",
+               "cantrell", "carpenter", "carter", "chamberlain", "chambers", "chan", "chandler", "clark", "cleveland", "coleman", "cook", "cooke", "cooper", "curry", "david", "dawson", "dean", "donovan", "draper", "ellis", "ewing",
+               "farmer", "fiddler", "fisher", "fletcher", "fuller", "gardiner", "gay", "george", "gill", "glover", "goldsmith", "hall", "harrison", "herman", "hicks", "hines", "hinton", "holland", "hooper", "hunter", "jester", "john",
+               "jouster", "judge", "lane", "leblanc", "leonard", "lloyd", "lott", "luther", "macias", "marshal", "martinez", "mason", "mcdonald", "merchant", "messenger", "miller", "mills", "mitchell", "morgan", "moses", "orr", "parker",
+               "parry", "patrick", "phillips", "read", "reeve", "reeves", "reilly", "riggs", "robertson", "robles", "rodriguez", "roper", "ross", "russell", "sadler", "sawyer", "schumaker", "sexton", "simmons", "slater", "smith", "tanner",
+               "tapper", "taylor", "trader", "turner", "valenzuela", "walker", "ward", "watson", "weaver", "webster", "williams", "willis", "woodward", "wright", "young"
 ],
             "prefixes": [],
             "suffixes": []
         },
         "orc": {
             "given_names": [
-                "dench", "feng", "gel", "gorag", "gell", "henk", "holg", "imsh",
-               "karash", "keth", "krusk", "mhurren", "ront", "shump", "thokk",
-               "baggi", "emen", "engong", "kansif", "myev", "neega", "ovak",
-               "ownka", "shautha", "sutha", "vola", "volen", "yevelda",
-               "gruumsh", "grash", "durzok", "lorgak", "morg", "nagur", "thrum",
-               "uruk", "zog", "borak", "durg", "gorz", "hakk", "kragor",
-               "makur", "narash", "rogg", "skarg", "turg", "vorg", "yagur",
-               "braka", "draga", "gora", "kora", "morga", "ragna", "sharka",
-               "urka", "zara", "azog", "bolg", "dugbur", "ghaz", "grom", "korg",
-               "lubb", "mugor", "orug", "rend", "snaga", "ugruk", "vrag",
-               "yash", "durgak", "korak", "thrak"
+               "azog", "baggi", "bolg", "borak", "braka", "dench", "draga", "dugbur", "durg", "durgak", "durzok", "emen", "engong", "feng", "gel", "gell", "ghaz", "gora", "gorag", "gorz", "grash", "grom", "gruumsh", "hakk", "henk", "holg",
+               "imsh", "kansif", "karash", "keth", "kora", "korak", "korg", "kragor", "krusk", "lorgak", "lubb", "makur", "mhurren", "morg", "morga", "mugor", "myev", "nagur", "narash", "neega", "orug", "ovak", "ownka", "ragna", "rend",
+               "rogg", "ront", "sharka", "shautha", "shump", "skarg", "snaga", "sutha", "thokk", "thrak", "thrum", "turg", "ugruk", "urka", "uruk", "vola", "volen", "vorg", "vrag", "yagur", "yash", "yevelda", "zara", "zog"
 ],
             "last_names": [],
             "prefixes": [
-                "blood", "bone", "skull", "iron", "gore", "doom", "black",
-               "war", "death", "flesh", "rot", "gut", "fang", "ash", "rage",
-               "stone", "grave", "grim", "carrion", "hell", "dusk", "frost",
-               "wolf", "shadow", "fist", "vile", "crag", "spite", "scourge",
-               "hate"
+               "ash", "black", "blood", "bone", "carrion", "crag", "death", "doom", "dusk", "fang", "fist", "flesh", "frost", "gore", "grave", "grim", "gut", "hate", "hell", "iron", "rage", "rot", "scourge", "shadow", "skull", "spite",
+               "stone", "vile", "war", "wolf"
 ],
             "suffixes": [
-                "crusher", "ripper", "cleaver", "render", "splitter", "gouge",
-               "breaker", "drinker", "fang", "maw", "brand", "scar", "snarl",
-               "snout", "grinder", "taker", "hunter", "howler", "slayer",
-               "striker", "chopper", "claw", "basher", "hide", "tusk", "gash",
-               "chomper", "mauler", "flayer", "smasher"
+               "basher", "brand", "breaker", "chomper", "chopper", "claw", "cleaver", "crusher", "drinker", "fang", "flayer", "gash", "gouge", "grinder", "hide", "howler", "hunter", "mauler", "maw", "render", "ripper", "scar", "slayer",
+               "smasher", "snarl", "snout", "splitter", "striker", "taker", "tusk"
 ]
         },
         "special": {
             "last_names": [],
-            "prefixes": ["mac", "nic", "o'", "ni'", "fitz", "filia", "ap", "verch"],
-            "suffixes": ["son", "dóttir", "ovich", "ovna", "ides", "idou", "sen", "dochter"]
-        },
-        "gnome": {
-            "given_names": [
-                "alston", "alvyn", "boddynock", "brocc", "burgell", "dimble",
-               "eldrick", "erky", "fonkin", "frug", "gerbo", "gimble", "glim",
-               "jebeddo", "kellen", "namfoodle", "orryn", "roondar", "seebo",
-               "sindri", "warryn", "wrenn", "zook", "bimpnottin", "breena",
-               "caramip", "carlilin", "donella", "duvamil", "ella",
-               "ellyjobell", "ellywick", "lilli", "loopmottin", "mardnab",
-               "nissa", "nyx", "oda", "orla", "panana", "roywyn", "shamil",
-               "tana", "waywocket", "zanna", "fizzwick", "boddy", "tink",
-               "podd", "snicker", "barnaby", "snilloc", "twimble", "pip",
-               "quill", "hob", "wobbly", "kibble", "dodd", "pax", "fenrick",
-               "puddle", "skitter", "sprocket", "clank", "cog", "ratchet",
-               "widget", "finch", "wimble", "dobb", "fizz", "spindle", "nib"
-],
-            "last_names": [],
-            "prefixes": [
-                "copper", "silver", "tinker", "gear", "fizzle", "spark",
-               "whistle", "clatter", "badger", "burrow", "cog", "spring",
-               "iron", "nimble", "quick", "bright", "bramble", "clock",
-               "spindle", "trick", "gold", "pocket", "dapper", "craft",
-               "chatter", "brass", "flint", "sprocket", "thistle", "moss"
-],
-            "suffixes": [
-                "foot", "spring", "cog", "spark", "whistle", "pocket", "kettle",
-               "lock", "tinker", "clank", "patch", "chuckle", "wrench", "bolt",
-               "lever", "gimble", "gadget", "wheel", "crank", "spigot", "wire",
-               "pipe", "gauge", "bell", "button", "flint", "spindle", "bobbin",
-               "wick", "screw"
-]
-        },
-        "dragonborn": {
-            "given_names": [
-                "arashik", "balasar", "bharash", "donaar", "ghedor", "heshar",
-               "kriv", "medrash", "mehen", "nadarr", "pandjed", "patrin",
-               "rhogar", "shamash", "shedinn", "tarhun", "torinn", "akra",
-               "biri", "daar", "farideh", "harann", "havilar", "jheri", "kava",
-               "korinn", "mishann", "nala", "perra", "raiann", "sora", "surina",
-               "thava", "ula", "vondash", "belzeran", "caedan", "drakan",
-               "fendur", "goran", "kalador", "kryx", "malakor", "norix",
-               "orash", "pyrak", "qelrik", "rashan", "sargon", "tyran",
-               "valdor", "xarok", "zarkon", "adrik", "balen", "drakon", "elzor",
-               "garuk", "haldor", "ignis", "jax", "khalan", "lorak", "morgath",
-               "narkon", "paxor", "rax", "solor", "tarkon", "vrak", "xarek",
-               "yulor", "zephrak"
-],
-            "last_names": [
-                "clethtinthiallor", "daardendrian", "delmirev", "drachedandion",
-               "fenkenkabradon", "kepeshkmolik", "kerrhylon", "kimbatuul",
-               "linxakasendalor", "myastan", "nemmonis", "norixius",
-               "ophihtalajiir", "prexijandilin", "shestendeliath", "turnuroth",
-               "verthisathurgiesh", "yarjerit", "alvashar", "bravanion",
-               "calidrax", "drakandor", "fyrkash", "gorathen", "haldraxis",
-               "ignathes", "kalidrax", "morvathis", "nerixian", "orakhis",
-               "pyraxor", "qeldrakon", "raxandor", "sarkandil", "torkhanis",
-               "valkandor", "varathis", "xarkhanis", "yuldrandor", "zarathis"
-],
-            "prefixes": [],
-            "suffixes": []
+            "prefixes": ["ap", "filia", "fitz", "mac", "ni'", "nic", "o'", "verch"],
+            "suffixes": ["dochter", "dóttir", "ides", "idou", "ovich", "ovna", "sen", "son"]
         },
         "tiefling": {
             "given_names": [
-                "akmenos", "amnon", "barakas", "damakos", "ekemon", "iados",
-               "kairon", "leucis", "melech", "mordai", "morthos", "pelaios",
-               "skamos", "therai", "akta", "anakis", "bryseis", "criella",
-               "damaia", "ea", "kallista", "lerissa", "makaria", "nemeia",
-               "orianna", "phelaia", "rieta", "art", "carrion", "chant",
-               "creed", "despair", "excellence", "fear", "glory", "hope",
-               "ideal", "music", "nowhere", "open", "poetry", "quest", "random",
-               "reverence", "sorrow", "temerity", "torment", "weary", "azazel",
-               "balthazar", "cassian", "dagon", "ezekiel", "forcas", "gorgon",
-               "havoc", "malphas", "nergal", "orias", "prosper", "rapture",
-               "silence", "tragedy", "valefor", "zeal", "asmodeus",
-               "belladonna", "crimson", "dusk", "grim", "hollow", "malice",
-               "obsidian", "rue", "thorn", "venom"
+               "akmenos", "akta", "amnon", "anakis", "art", "asmodeus", "azazel", "balthazar", "barakas", "belladonna", "bryseis", "carrion", "cassian", "chant", "creed", "criella", "crimson", "dagon", "damaia", "damakos", "despair",
+               "dusk", "ea", "ekemon", "excellence", "ezekiel", "fear", "forcas", "glory", "gorgon", "grim", "havoc", "hollow", "hope", "iados", "ideal", "kairon", "kallista", "lerissa", "leucis", "makaria", "malice", "malphas", "melech",
+               "mordai", "morthos", "music", "nemeia", "nergal", "nowhere", "obsidian", "open", "orianna", "orias", "pelaios", "phelaia", "poetry", "prosper", "quest", "random", "rapture", "reverence", "rieta", "rue", "silence", "skamos",
+               "sorrow", "temerity", "therai", "thorn", "torment", "tragedy", "valefor", "venom", "weary", "zeal"
 ],
             "last_names": [
-                "asmodei", "barbator", "chiron", "dispar", "eryx", "frazuriel",
-               "gorath", "helbrand", "inferni", "judas", "kraken", "levis",
-               "malphas", "nether", "orcus", "pyre", "quetzal", "rakshas",
-               "styx", "tartarus", "uriel", "vassago", "wrath", "xaphan",
-               "yeth", "zahur", "ash", "bloodworth", "cross", "darksoul",
-               "fallen", "graves", "hellfire", "ironheart", "nightshade",
-               "ravenscroft", "shadowend", "thornheart", "voidwalker",
-               "winterborn"
+               "ash", "asmodei", "barbator", "bloodworth", "chiron", "cross", "darksoul", "dispar", "eryx", "fallen", "frazuriel", "gorath", "graves", "helbrand", "hellfire", "inferni", "ironheart", "judas", "kraken", "levis", "malphas",
+               "nether", "nightshade", "orcus", "pyre", "quetzal", "rakshas", "ravenscroft", "shadowend", "styx", "tartarus", "thornheart", "uriel", "vassago", "voidwalker", "winterborn", "wrath", "xaphan", "yeth", "zahur"
 ],
             "prefixes": [],
             "suffixes": []
-        },
-        "goblin": {
-            "given_names": [
-                "baa", "blix", "brak", "chort", "droop", "farn", "fleabite",
-               "fret", "glix", "gnarl", "grax", "grip", "gromlet", "grub",
-               "hack", "hook", "itch", "jerk", "krag", "krik", "kroat", "muck",
-               "nix", "nork", "prik", "puck", "runt", "scab", "scree", "skag",
-               "skrap", "snot", "snout", "spit", "squint", "stab", "stank",
-               "tick", "titch", "toad", "vark", "wart", "wiggle", "wreck",
-               "yark", "zag", "zib", "zing", "zix", "bog", "clot", "crust",
-               "dink", "fang", "glob", "grit", "gub", "jaw", "krag", "lurk",
-               "midge", "nip", "plink", "rash", "scrag", "shrew", "skulk",
-               "slit", "slug", "smack", "smear", "snag", "spurt", "twig", "yolk"
-],
-            "last_names": [],
-            "prefixes": [
-                "snot", "scab", "rat", "mud", "flea", "spit", "grease", "toad",
-               "dirt", "worm", "slag", "bog", "bone", "dung", "grub", "muck",
-               "rot", "scrap", "skag", "slime", "snag", "sour", "spite",
-               "trash", "wart", "weasel", "bite", "fang", "itch", "smudge"
-],
-            "suffixes": [
-               "nose", "finger", "tooth", "ear", "snout", "belly", "foot",
-               "claw", "tongue", "chin", "eye", "tail", "shank", "knuckle",
-               "rib", "skin", "hide", "back", "breath", "pouch", "bag",
-               "bucket", "pot", "stick", "rag", "lick", "chew", "poker",
-               "squeezer", "biter"
-]
         }
     }
 }

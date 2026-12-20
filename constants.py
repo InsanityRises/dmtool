@@ -6,6 +6,12 @@ FONT_TITLE = (FONT_FAMILY, 18, "bold")
 FONT_HEADER = (FONT_FAMILY, 12, "bold")
 FONT_BODY = (FONT_FAMILY, 11)
 FONT_BUTTON = (FONT_FAMILY, 10)
+TOOLTIP_DICE_BUTTON = (
+    "Left-Click: +1 die\n"
+    "Right-Click: -1 die\n"
+    "Shift + Left-Click: +5 dice\n"
+    "Shift + Right-Click: -5 dice"
+)
 
 CONTROLS_AND_SHORTCUTS = """\
 Dice Controls:

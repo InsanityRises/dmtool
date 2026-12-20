@@ -2,11 +2,12 @@ import dice
 import tkinter as tk
 import tkinter.font as tkfont
 from tkinter import ttk
-from constants import MIN_TOTAL, MAX_TOTAL, FONT_BODY, FONT_BUTTON, FONT_HEADER, FONT_TITLE
+from constants import MIN_TOTAL, MAX_TOTAL, FONT_BODY, FONT_BUTTON, FONT_HEADER, FONT_TITLE, TOOLTIP_DICE_BUTTON
 from helper import *
 from names import species_list, add_custom_names
 import sys
 from menu_bar import create_menu
+from tooltip import ToolTip
 
 
 
@@ -126,15 +127,24 @@ def main():
     die_pool_display = tk.Label(dice_frame, textvariable=die_pool_display_text, wraplength=200, justify="center", bg="#e0e0e0", fg="black")
     dice_result_text = tk.StringVar(value="Roll result here:")
     dice_result_display = tk.Label(dice_frame, textvariable=dice_result_text, width=30, justify="center", bg="#94c5dd", fg="black")
-    d4_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d4", font=(FONT_BUTTON))    
-    d6_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d6", font=(FONT_BUTTON))    
-    d8_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d8", font=(FONT_BUTTON))    
-    d10_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d10", font=(FONT_BUTTON))    
-    d12_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d12", font=(FONT_BUTTON))    
-    d20_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d20", font=(FONT_BUTTON))    
+    d4_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d4", font=(FONT_BUTTON))
+    ToolTip(d4_button, TOOLTIP_DICE_BUTTON)
+    d6_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d6", font=(FONT_BUTTON))
+    ToolTip(d6_button, TOOLTIP_DICE_BUTTON)
+    d8_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d8", font=(FONT_BUTTON))
+    ToolTip(d8_button, TOOLTIP_DICE_BUTTON)
+    d10_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d10", font=(FONT_BUTTON))
+    ToolTip(d10_button, TOOLTIP_DICE_BUTTON)
+    d12_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d12", font=(FONT_BUTTON))
+    ToolTip(d12_button, TOOLTIP_DICE_BUTTON)
+    d20_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d20", font=(FONT_BUTTON))
+    ToolTip(d20_button, TOOLTIP_DICE_BUTTON)
     d100_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="d100", font=(FONT_BUTTON))
+    ToolTip(d100_button, TOOLTIP_DICE_BUTTON)
     roll_dice_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="Roll\nDice", font=(FONT_BUTTON), command=lambda: dice_result_text.set(roll_dice(die_pool)))
+    ToolTip(roll_dice_button, "Click to roll")
     clear_die_pool_button = tk.Button(dice_frame, width=15, height=3, fg="black", bg="#94c5dd", text="Clear\nDice Pool", font=(FONT_BUTTON), command=clear_die_pool)
+    ToolTip(clear_die_pool_button, "Reset dice pool")
     #Bind button functions
     d4_button.bind("<Button-1>", lambda event: update_die_pool("d4", 1))        # Left-click: +1
     d4_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d4", -1))       # Right-click: -1
@@ -210,9 +220,13 @@ def main():
 
     #Initialize button for Generating Characters
     generate_name_button = tk.Button(character_frame, width=15, height=3, bg="#94c5dd", text="Generate\nName", font=(FONT_BUTTON), command=lambda: species_result_text.set(create_name(species_entry)))
+    ToolTip(generate_name_button, "Generates a random name from the selected species")
     generate_stats_button = tk.Button(character_frame, width=15, height=3, bg="#94c5dd", text="Generate\nAbility Scores", font=(FONT_BUTTON), command=lambda: stats_result_text.set(generate_stats(stats_benchmark)))
+    ToolTip(generate_stats_button, "Rolls and displays stats(modifier)")
     add_names_button = tk.Button(character_frame, text="Add Custom Names", command=open_add_names_popup, font=FONT_BUTTON, bg="#94c5dd", fg="black")
+    ToolTip(add_names_button, "Opens a window to add custom names")
     generate_backstory_button = tk.Button(backstory_frame, width=15, height=3, bg="#94c5dd", text="Generate Backstory", font=(FONT_BUTTON),command=lambda: create_backstory(window, species_entry, species_result_text, backstory_result_text))
+    ToolTip(generate_backstory_button, "Uses AI to generate a 3 paragraph backstory")
     #Place buttons for Generating Characters
     generate_name_button.grid(row=3, column=0)
     generate_stats_button.grid(row=5, column=0)
