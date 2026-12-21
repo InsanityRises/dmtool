@@ -1,3 +1,4 @@
+import sys
 STATS = ["str", "con", "dex", "wis", "int", "cha"]
 MIN_TOTAL = len(STATS) * 3
 MAX_TOTAL = len(STATS) * 18
@@ -6,13 +7,16 @@ FONT_TITLE = (FONT_FAMILY, 18, "bold")
 FONT_HEADER = (FONT_FAMILY, 12, "bold")
 FONT_BODY = (FONT_FAMILY, 11)
 FONT_BUTTON = (FONT_FAMILY, 10)
+BUTTON_HEIGHT = 2
+BUTTON_WIDTH = 10
 TOOLTIP_DICE_BUTTON = (
     "Left-Click: +1 die\n"
     "Right-Click: -1 die\n"
     "Shift + Left-Click: +5 dice\n"
     "Shift + Right-Click: -5 dice"
 )
-
+RIGHT_CLICK = "<Button-2>" if sys.platform == "darwin" else "<Button-3>"
+SHIFT_RIGHT_CLICK = "<Shift-Button-2>" if sys.platform == "darwin" else "<Shift-Button-3>"
 CONTROLS_AND_SHORTCUTS = """\
 Dice Controls:
 - Left-Click: Add 1 die to the pool.
