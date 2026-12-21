@@ -8,7 +8,7 @@ from names import species_list
 from menu_bar import create_menu
 from tooltip import ToolTip
 from dialogs import open_add_names_dialog
-
+from initiative import InitiativeTracker
 
 
 def main():
@@ -33,7 +33,10 @@ def main():
     def clear_die_pool():
         for die in die_pool:
             die_pool[die] = 0
-        die_pool_display_text.set(format_die_pool(die_pool))    
+        die_pool_display_text.set(format_die_pool(die_pool))
+
+    def open_initiative_tracker():
+        InitiativeTracker(window, initiative_tracker_button)
  
     #Initialize DM Toolbar
     toolbar_frame = tk.LabelFrame(window, text="DM SCREEN", labelanchor="n", font=(FONT_TITLE))
@@ -143,16 +146,21 @@ def main():
     generate_name_button = tk.Button(character_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Generate\nName", font=(FONT_BUTTON), command=lambda: species_result_text.set(create_name(species_entry)))
     ToolTip(generate_name_button, "Generates a random name from the selected species")
     generate_stats_button = tk.Button(character_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Generate\nAbility Scores", font=(FONT_BUTTON), command=lambda: stats_result_text.set(generate_stats(stats_benchmark)))
-    ToolTip(generate_stats_button, "Rolls and displays stats(modifier)")
-    add_names_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Add\nCustom Names", font=FONT_BUTTON, command=lambda: open_add_names_dialog(window, on_success_callback=lambda: species_entry.config(values=species_list)))
-    ToolTip(add_names_button, "Opens a window to add custom names")
+    ToolTip(generate_stats_button, "Rolls and displays stats(modifier)")    
     generate_backstory_button = tk.Button(backstory_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Generate\nBackstory", font=(FONT_BUTTON),command=lambda: create_backstory(window, species_entry, species_result_text, backstory_result_text))
     ToolTip(generate_backstory_button, "Uses AI to generate a 3 paragraph backstory")
     #Place buttons for Generating Characters
     generate_name_button.grid(row=3, column=0)
-    generate_stats_button.grid(row=5, column=0)
-    add_names_button.grid(row=0, column=0)
+    generate_stats_button.grid(row=5, column=0)    
     generate_backstory_button.grid(row=0, column=0, pady=10)
+
+    #Initialize button for DM Screen Tools
+    add_names_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Add\nCustom Names", font=FONT_BUTTON, command=lambda: open_add_names_dialog(window, on_success_callback=lambda: species_entry.config(values=species_list)))
+    ToolTip(add_names_button, "Opens a window to add custom names")
+    add_names_button.grid(row=0, column=0)
+    initiative_tracker_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Initiative\nTracker", font=FONT_BUTTON, command=open_initiative_tracker)
+    ToolTip(initiative_tracker_button, "Opens a window to track initiative")
+    initiative_tracker_button.grid(row=0, column=1)
 
 
 
