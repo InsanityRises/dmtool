@@ -5,13 +5,11 @@ from tkinter import messagebox
 
 class InitiativeTracker:
     def __init__(self, parent, anchor=None):
-        self.parent = parent
-        if (hasattr(self.parent, "initiative_window") and self.parent.initiative_window.winfo_exists()):
-            self.parent.initiative_window.lift()
-            return
+        self.parent = parent        
         self.window = tk.Toplevel(self.parent)
         self.parent.initiative_window = self.window
         self.window.title("Initiative Tracker")
+        self.window.protocol("WM_DELETE_WINDOW", self.close)
         width, height = 500, 400
         x, y = 100, 100
         if anchor is not None:
@@ -69,7 +67,7 @@ class InitiativeTracker:
         self.next_button.pack(fill="x", pady=2)
         ToolTip(self.next_button, "Advances turn to next user in the list")
 
-        self.end_button = tk.Button(combat_frame, text="End Combat", state="disabled", command=self.end_combat)
+        self.end_button = tk.Button(combat_frame, text="End Combat", state="disabled", command=self.confirm_end_combat)
         self.end_button.pack(fill="x", pady=2)
         ToolTip(self.end_button, "Ends combat, resets the list and buttons")
 
@@ -182,3 +180,14 @@ class InitiativeTracker:
         self.current_turn = None
         self.round_number = 1
         self.update_roster()
+
+    def confirm_end_combat(self):
+        if messagebox.askyesno("End Combat", "End combat and clear the tracker?", parent=self.window):
+            self.end_combat()
+
+    def close(self):
+        if self.participants:
+            if not messagebox.askyesno("Close Tracker", "Closing will discard the current combat. Close anyway?", parent=self.window):
+                return
+        self.window.destroy()
+        self.parent.initiative_window = None

@@ -43,6 +43,8 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 
 ### Initiative Tracker
 
+![Initiative Tracker](docs/tracker.png)
+
 - A tool for managing combat turn order, opened from its own button in a separate window.
 - Add combatants with their initiative rolls. Press Enter in the name field to jump to the initiative field, and Enter again to add.
 - Start Combat sorts the list by initiative and marks the first combatant with a sword.
@@ -84,10 +86,11 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
    uv run main.py
    ```
 
-## Notes
+## Notes 
 
-- On WSL2, the window manager may ignore the Initiative Tracker's minimum window size. This is cosmetic.
-- Only generating the backstory requires an API key everything else can be done without it.
+- The AI backstory generator is the only feature that needs an OpenRouter API key, set as `OPENROUTER_API_KEY` in a `.env` file. Everything else works without it. If the key is missing, generating a backstory shows an error message instead of a backstory.
+- On WSL2 (WSLg), the window manager may ignore the Initiative Tracker's minimum window size. This is cosmetic.
+- On WSL2 (WSLg), the window manager may ignore requests to raise windows. If the Initiative Tracker is already open, clicking its button again won't bring it to the front. The app doesn't open a second tracker.
 
 ## Roadmap
 

@@ -17,6 +17,12 @@ TOOLTIP_DICE_BUTTON = (
 )
 RIGHT_CLICK = "<Button-2>" if sys.platform == "darwin" else "<Button-3>"
 SHIFT_RIGHT_CLICK = "<Shift-Button-2>" if sys.platform == "darwin" else "<Shift-Button-3>"
+BIND_ACTIONS = [
+    ("<Button-1>", 1),
+    (RIGHT_CLICK, -1),
+    ("<Shift-Button-1>", 5),
+    (SHIFT_RIGHT_CLICK, -5),
+]
 CONTROLS_AND_SHORTCUTS = """\
 Dice Controls:
 - Left-Click: Add 1 die to the pool.

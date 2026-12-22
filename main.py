@@ -2,7 +2,7 @@ import tkinter as tk
 import tkinter.font as tkfont
 from tkinter import ttk
 from constants import (MIN_TOTAL, MAX_TOTAL, FONT_BODY, FONT_BUTTON, FONT_HEADER, FONT_TITLE, 
-                       TOOLTIP_DICE_BUTTON, BUTTON_HEIGHT, BUTTON_WIDTH, RIGHT_CLICK, SHIFT_RIGHT_CLICK)
+                       TOOLTIP_DICE_BUTTON, BUTTON_HEIGHT, BUTTON_WIDTH, RIGHT_CLICK, SHIFT_RIGHT_CLICK, BIND_ACTIONS)
 from helper import (DICE_MAP, roll_dice, format_die_pool, create_name, generate_stats, create_backstory)
 from names import species_list
 from menu_bar import create_menu
@@ -34,8 +34,17 @@ def main():
         for die in die_pool:
             die_pool[die] = 0
         die_pool_display_text.set(format_die_pool(die_pool))
+        dice_result_text.set("Roll result here:")
 
     def open_initiative_tracker():
+        existing = getattr(window, "initiative_window", None)
+        if existing is not None and existing.winfo_exists():
+            existing.deiconify()
+            existing.lift()
+            existing.focus_force()
+            existing.attributes("-topmost", True)
+            existing.after(100, lambda: existing.attributes("-topmost", False))
+            return
         InitiativeTracker(window, initiative_tracker_button)
  
     #Initialize DM Toolbar
@@ -51,66 +60,28 @@ def main():
     die_pool_display = tk.Label(dice_frame, textvariable=die_pool_display_text, wraplength=200, justify="center", bg="#e0e0e0", fg="black")
     dice_result_text = tk.StringVar(value="Roll result here:")
     dice_result_display = tk.Label(dice_frame, textvariable=dice_result_text, width=30, justify="center", bg="#94c5dd", fg="black")
-    d4_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="d4", font=(FONT_BUTTON))
-    ToolTip(d4_button, TOOLTIP_DICE_BUTTON)
-    d6_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="d6", font=(FONT_BUTTON))
-    ToolTip(d6_button, TOOLTIP_DICE_BUTTON)
-    d8_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="d8", font=(FONT_BUTTON))
-    ToolTip(d8_button, TOOLTIP_DICE_BUTTON)
-    d10_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="d10", font=(FONT_BUTTON))
-    ToolTip(d10_button, TOOLTIP_DICE_BUTTON)
-    d12_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="d12", font=(FONT_BUTTON))
-    ToolTip(d12_button, TOOLTIP_DICE_BUTTON)
-    d20_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="d20", font=(FONT_BUTTON))
-    ToolTip(d20_button, TOOLTIP_DICE_BUTTON)
-    d100_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="d100", font=(FONT_BUTTON))
-    ToolTip(d100_button, TOOLTIP_DICE_BUTTON)
     roll_dice_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="Roll\nDice", font=(FONT_BUTTON), command=lambda: dice_result_text.set(roll_dice(die_pool)))
     ToolTip(roll_dice_button, "Click to roll")
     clear_die_pool_button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text="Clear\nDice Pool", font=(FONT_BUTTON), command=clear_die_pool)
-    ToolTip(clear_die_pool_button, "Reset dice pool")
-    #Bind button functions
-    d4_button.bind("<Button-1>", lambda event: update_die_pool("d4", 1))        # Left-click: +1
-    d4_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d4", -1))       # Right-click: -1
-    d4_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d4", 5))  # Shift+Left: +5
-    d4_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d4", -5)) # Shift+Right: -5
-    d6_button.bind("<Button-1>", lambda event: update_die_pool("d6", 1))        # Left-click: +1
-    d6_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d6", -1))       # Right-click: -1
-    d6_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d6", 5))  # Shift+Left: +5
-    d6_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d6", -5)) # Shift+Right: -5
-    d8_button.bind("<Button-1>", lambda event: update_die_pool("d8", 1))        # Left-click: +1
-    d8_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d8", -1))       # Right-click: -1
-    d8_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d8", 5))  # Shift+Left: +5
-    d8_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d8", -5)) # Shift+Right: -5
-    d10_button.bind("<Button-1>", lambda event: update_die_pool("d10", 1))        # Left-click: +1
-    d10_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d10", -1))       # Right-click: -1
-    d10_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d10", 5))  # Shift+Left: +5
-    d10_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d10", -5)) # Shift+Right: -5
-    d12_button.bind("<Button-1>", lambda event: update_die_pool("d12", 1))        # Left-click: +1
-    d12_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d12", -1))       # Right-click: -1
-    d12_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d12", 5))  # Shift+Left: +5
-    d12_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d12", -5)) # Shift+Right: -5
-    d20_button.bind("<Button-1>", lambda event: update_die_pool("d20", 1))        # Left-click: +1
-    d20_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d20", -1))       # Right-click: -1
-    d20_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d20", 5))  # Shift+Left: +5
-    d20_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d20", -5)) # Shift+Right: -5
-    d100_button.bind("<Button-1>", lambda event: update_die_pool("d100", 1))        # Left-click: +1
-    d100_button.bind(RIGHT_CLICK, lambda event: update_die_pool("d100", -1))       # Right-click: -1
-    d100_button.bind("<Shift-Button-1>", lambda event: update_die_pool("d100", 5))  # Shift+Left: +5
-    d100_button.bind(SHIFT_RIGHT_CLICK, lambda event: update_die_pool("d100", -5)) # Shift+Right: -5
+    ToolTip(clear_die_pool_button, "Reset dice pool\nClear roll result")
+
     #Place the dice buttons in the Dice Frame
     dice_frame_label.grid(row=0, columnspan=2, padx=10, pady=10)
-    d4_button.grid(row=1, column=0, padx=10, pady=10)
-    d6_button.grid(row=1, column=1, padx=10, pady=10)
-    d8_button.grid(row=2, column=0, padx=10, pady=10)
-    d10_button.grid(row=2, column=1, padx=10, pady=10)
-    d12_button.grid(row=3, column=0, padx=10, pady=10)
-    d20_button.grid(row=3, column=1, padx=10, pady=10)
-    d100_button.grid(row=4, column=0, padx=10, pady=10)
     roll_dice_button.grid(row=4, column=1, padx=10, pady=10)
     die_pool_display.grid(row=5, column=0, columnspan=2, padx=10, pady=10,)
     clear_die_pool_button.grid(row=6, column=0, columnspan=2, padx=10, pady=10)
     dice_result_display.grid(row=7, column=0, columnspan=2, padx=10, pady=10,)
+
+    #Create Buttons, Tooltips, Binds and Grid Placment for all DICE
+    dice_buttons = {}
+    for i, die in enumerate(DICE_MAP):
+        button = tk.Button(dice_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, fg="black", bg="#94c5dd", text=die, font=(FONT_BUTTON),) 
+        ToolTip(button, TOOLTIP_DICE_BUTTON)
+        for sequence, amount in BIND_ACTIONS:
+            button.bind(sequence, lambda event, d=die, a=amount: update_die_pool(d, a),)
+        row, column = divmod(i, 2)
+        button.grid(row=row + 1, column=column, padx=10, pady=10)
+        dice_buttons[die] = button
 
     #Initialize variables for character generation
     character_frame = tk.LabelFrame(window, text="Character Generation", labelanchor="n", font=(FONT_TITLE), width=400, height=700, padx=10, pady=30)
