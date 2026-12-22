@@ -1,50 +1,117 @@
-DM Tool
+# DM Tool
 
-A desktop GUI tool designed for Dungeons & Dragons Dungeon Masters to quickly roll dice, generate character names, roll ability scores, and generate AI backstories during sessions.
-Features
+A desktop application built with Python and Tkinter to assist Dungeon Masters during their Dungeons & Dragons sessions.
 
-    Dice Rolling: Roll customizable quantities of standard D&D dice (d4–d20, d100).
+DM Tool brings together dice rolling, character generation, AI-powered backstories, and initiative tracking in one convenient application.
 
-    Character Name Generator: Generates fantasy names based on species.
+## Features
 
-    Ability Score Rolling: Automatically rolls standard D&D stats with configurable minimum totals.
+### Dice Roller
 
-    AI Backstory Generation: Generates concise character backstories using an LLM based on the character's generated name and species.
+- A customizable dice pool for rolling multiple dice at once.
+- Supports standard D&D dice: d4, d6, d8, d10, d12, d20, and d100.
+- Add and remove individual dice from the pool.
+- Roll the entire dice pool at once.
+- Clear the entire dice pool.
+- Interactive mouse controls:
+  - Left-click: Add 1 die.
+  - Right-click: Remove 1 die.
+  - Shift + Left-click: Add 5 dice.
+  - Shift + Right-click: Remove 5 dice.
+- Tooltips describe what each button does.
 
-Prerequisites
+### Character Generator
 
-    Python 3.12+
+- Generate random fantasy characters with names and ability scores.
+- Select a species from the available species list.
+- Generate names from species-specific lists stored in `names.json`.
+- Roll six D&D ability scores: Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma.
+- Set a minimum combined ability score total before rolling.
+- Ability modifiers are calculated and displayed automatically.
 
-    uv for dependency management
+### AI Backstory Generator
 
-    An OpenRouter (or Gemini) API key
+- Generate character backstories of up to three paragraphs from the character's name and species.
+- Uses the OpenRouter API. Requires an OpenRouter API key.
 
-Installation & Setup
+### DM Screen
 
-    Clone the repository:
-    git clone https://github.com/InsanityRises/dmtool.git
+- Custom name management:
+- Add custom names to existing species.
+- Create new species with their own name lists.
+- Changes are saved to names.json and persist between sessions.
 
-    Navigate into the folder:
-    cd dmtool
+### Initiative Tracker
 
-    Install dependencies:
-    uv sync
+- A tool for managing combat turn order, opened from its own button in a separate window.
+- Add combatants with their initiative rolls. Press Enter in the name field to jump to the initiative field, and Enter again to add.
+- Start Combat sorts the list by initiative and marks the first combatant with a sword.
+- Next Turn advances the marker and tracks the current round.
+- Add or remove combatants mid-combat. The turn marker stays on the correct combatant.
+- End Combat clears the roster and resets the tracker.
 
-    Configure environment variables:
-    Create a .env file in the root directory and add your API key:
-    OPENROUTER_API_KEY=your_api_key_here
+## Requirements
 
-    Run the application:
-    uv run main.py
+- Python 3.13 or newer
+- uv (installation guide: https://docs.astral.sh/uv/getting-started/installation/)
+- Tkinter (on Ubuntu or WSL: `sudo apt install python3-tk`)
+- An OpenRouter API key (https://openrouter.ai)
 
-Roadmap
+## Installation
 
-    [x] Species-specific name lists expansion in names.json
+1. Clone the repository:
 
-    [x] AI-powered character backstory generation
+   ```bash
+   git clone https://github.com/InsanityRises/dmtool.git
+   cd dmtool
+   ```
 
-    [x] Interactive dice pool interface
+2. Install dependencies:
 
-    [x] In-app editing for names.json
+   ```bash
+   uv sync
+   ```
 
-    [ ] Animated/physics-based dice rolls
+3. Create a file named `.env` in the project folder containing:
+
+   ```text
+   OPENROUTER_API_KEY=your_api_key_here
+   ```
+
+4. Run the application:
+
+   ```bash
+   uv run main.py
+   ```
+
+## Notes
+
+- On WSL2, the window manager may ignore the Initiative Tracker's minimum window size. This is cosmetic.
+- Only generating the backstory requires an API key everything else can be done without it.
+
+## Roadmap
+
+### Dice Roller
+
+- Physics-based animated dice rolling.
+
+### DM Screen
+
+- Session notes with the ability to create and save notes.
+- Character log for saving generated characters and their backstories.
+
+### Initiative Tracker
+
+- Automatic initiative generation from player and enemy lists.
+- Automatic initiative rolls with bonuses applied.
+- Error message for invalid input and a confirmation prompt before ending combat.
+
+### General Improvements
+
+- Improve input validation and error handling.
+- Expand the in-app Help guide to cover all current features.
+- Explore additional menu options and session management.
+
+## About
+
+DM Tool is a personal project built to create a useful tabletop RPG companion while exploring Python, Tkinter GUI programming, and application design.

@@ -37,16 +37,12 @@ def format_die_pool(dice_pool: dict[str, int]) -> str:
     
     return f"Current Die Pool: {', '.join(active_dice)}"
 
-# def roll_dice(die_func, count, die_name):
-#     results = die_func(count)
-#     if count == 1:
-#         return f"Roll ({count}{die_name}): {results[0]}"
-#     return f"Roll ({count}{die_name}): {results}\nTotal: {sum(results)}"
 #Helper function for generating a character's name. 
 def create_name(species_entry):
     species = species_entry.get().strip().lower()
     full_name = generate_name(species)
     return full_name
+
 #Helper function for generating stats. 
 def generate_stats(stats_benchmark):
     try:
@@ -81,3 +77,5 @@ def create_backstory(window, species_entry, species_result_text, backstory_resul
         backstory_result_text.set(story)
     except AuthenticationError:
         backstory_result_text.set("Error: Invalid API Key.\nPlease check your .env file.")
+    except RuntimeError as e:
+        backstory_result_text.set(f"Error: {e}")

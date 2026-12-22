@@ -3,28 +3,23 @@ from dotenv import load_dotenv
 from openai import OpenAI, AuthenticationError
 
 load_dotenv()
-api_key = os.environ.get("OPENROUTER_API_KEY")
-if api_key is None:
-    raise RuntimeError("missing api key")
+BASE_URL = "https://openrouter.ai/api/v1"
+
+def get_client(api_key=None):
+    api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
+    if not api_key:
+        raise RuntimeError("Missing OPENROUTER_API_KEY. Add it to your .env file.")
+    return OpenAI(api_key=api_key, base_url=BASE_URL)
 
 def check_openai_api_key(api_key):
-    client = OpenAI(
-        api_key=api_key,
-        base_url="https://openrouter.ai/api/v1",
-        )
     try:
-        client.models.list()
+        get_client(api_key).models.list()
     except AuthenticationError:
         return False
-    else:
-        return True
-
-client = OpenAI(
-    api_key=api_key,
-    base_url="https://openrouter.ai/api/v1",
-)
+    return True
 
 def generate_backstory(name, species="Any"):
+    client = get_client()
     prompt = (
         f"Write a backstory of no more than 3 paragraphs for a D&D character named {name}, "
         f"who is a {species}. Do not introduce an alternate name."

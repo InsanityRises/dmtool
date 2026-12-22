@@ -1,10 +1,16 @@
 import tkinter as tk
 from tkinter import ttk
+from tooltip import ToolTip
+from tkinter import messagebox
 
 class InitiativeTracker:
     def __init__(self, parent, anchor=None):
         self.parent = parent
-        self.window = tk.Toplevel(parent)
+        if (hasattr(self.parent, "initiative_window") and self.parent.initiative_window.winfo_exists()):
+            self.parent.initiative_window.lift()
+            return
+        self.window = tk.Toplevel(self.parent)
+        self.parent.initiative_window = self.window
         self.window.title("Initiative Tracker")
         width, height = 500, 400
         x, y = 100, 100
@@ -40,12 +46,14 @@ class InitiativeTracker:
         #Add Button
         add_button = tk.Button(form_frame, text="Add", command=self.add_participant)
         add_button.pack(fill="x", pady=5)
+        ToolTip(add_button, "Adds name to tracker with its initiative")
         #Bind Return to Add
         self.name_entry.bind("<Return>", lambda e: self.init_entry.focus_set())
         self.init_entry.bind("<Return>", self.add_participant)
         #Delete Button
         delete_button = tk.Button(form_frame, text="Delete Selected", command=self.delete_participant)
         delete_button.pack(fill="x", pady=5)
+        ToolTip(delete_button, "Removes selected row from the tracker")
         #Combat Controls Frame
         combat_frame = tk.LabelFrame(left_panel, text="Combat", padx=5, pady=5)
         combat_frame.pack(fill="x", pady=(0,10))
@@ -55,12 +63,15 @@ class InitiativeTracker:
 
         self.start_button = tk.Button(combat_frame, text="Start Combat", command=self.start_combat)
         self.start_button.pack(fill="x", pady=2)
+        ToolTip(self.start_button, "Sorts tracker by initiative and enables next turn button")
 
         self.next_button = tk.Button(combat_frame, text="Next Turn", state="disabled", command=self.next_turn)
         self.next_button.pack(fill="x", pady=2)
+        ToolTip(self.next_button, "Advances turn to next user in the list")
 
         self.end_button = tk.Button(combat_frame, text="End Combat", state="disabled", command=self.end_combat)
         self.end_button.pack(fill="x", pady=2)
+        ToolTip(self.end_button, "Ends combat, resets the list and buttons")
 
         #Right Panel: Participant Roster
         right_panel = tk.Frame(self.window, padx=10, pady=10)
@@ -93,6 +104,7 @@ class InitiativeTracker:
         try:
             init_val = int(init_text)
         except ValueError:
+            messagebox.showerror("Invalid Input", "Initiative must be a whole number.")
             return 
 
         participant = {"name": name, "init": init_val}
