@@ -24,6 +24,10 @@ BIND_ACTIONS = [
     (SHIFT_RIGHT_CLICK, -5),
 ]
 CONTROLS_AND_SHORTCUTS = """\
+DM Screen:
+- Add Custom Names: Add custom species or name parts to names.json.
+- Initiative Tracker: Launch a new window to track combat initiative.
+
 Dice Controls:
 - Left-Click: Add 1 die to the pool.
 - Right-Click: Remove 1 die from the pool.
@@ -39,7 +43,6 @@ Character Controls:
     Note: Very high values may cause delays. The interface caps the selector at 88, 
     but you can manually enter values up to the absolute maximum (108).
 - Generate Ability Scores: Rolls ability scores repeatedly until meeting the minimum total.
-- Add Custom Names: Add custom species or name parts to names.json.
 - Generate Backstory (requires API key): Connects to OpenRouter to generate a concise, 
     three-paragraph backstory for your character.
 """

@@ -65,7 +65,7 @@ def open_add_names_dialog(parent_window, on_success_callback=None):
                 return
 
             if not (has_last or has_compound):
-                popup_status_label.config(text="New species requires a Last Name OR Prefix & Suffix!")
+                popup_status_label.config(text="New species requires a \nLast Name OR Prefix & Suffix!")
                 return
 
         #Call backend functions

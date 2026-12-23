@@ -2,6 +2,8 @@ import dice
 from names import generate_name
 from backstory import generate_backstory
 from openai import AuthenticationError
+import tkinter as tk
+from tkinter import ttk
 
 #Dice_Map in helper to avoid circular import in constants
 DICE_MAP = {
@@ -25,7 +27,7 @@ def roll_dice(die_pool):
             die_func = DICE_MAP[die_name]
             results = die_func(count)
             grand_total += sum(results)
-            output_lines.append(f"Roll ({count}{die_name}): {results}")
+            output_lines.append(f"Roll ({count}{die_name}): {results}")  #Need a wordwrap
     output_lines.append(f"Total: {grand_total}")
     return "\n".join(output_lines)
 
@@ -79,3 +81,17 @@ def create_backstory(window, species_entry, species_result_text, backstory_resul
         backstory_result_text.set("Error: Invalid API Key.\nPlease check your .env file.")
     except RuntimeError as e:
         backstory_result_text.set(f"Error: {e}")
+
+def make_scrollable(parent):
+    canvas = tk.Canvas(parent, highlightthickness=0, height=1)
+    scrollbar = ttk.Scrollbar(parent, orient="vertical", command=canvas.yview)
+    inner = tk.Frame(canvas)
+    inner.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+    canvas.create_window((0, 0), window=inner, anchor="nw")
+    canvas.configure(yscrollcommand=scrollbar.set)
+
+    canvas.pack(side="left", fill="both", expand=True)
+    scrollbar.pack(side="right", fill="y")
+    return inner
+    
+    
