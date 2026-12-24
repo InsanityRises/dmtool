@@ -1,4 +1,5 @@
 import sys
+import pathlib
 STATS = ["str", "con", "dex", "wis", "int", "cha"]
 MIN_TOTAL = len(STATS) * 3
 MAX_TOTAL = len(STATS) * 18
@@ -23,6 +24,7 @@ BIND_ACTIONS = [
     ("<Shift-Button-1>", 5),
     (SHIFT_RIGHT_CLICK, -5),
 ]
+NOTES_DIR = pathlib.Path(__file__).parent / "notes"
 CONTROLS_AND_SHORTCUTS = """\
 DM Screen:
 - Add Custom Names: Add custom species or name parts to names.json.

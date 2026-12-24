@@ -9,6 +9,7 @@ from menu_bar import create_menu
 from tooltip import ToolTip
 from dialogs import open_add_names_dialog
 from initiative import InitiativeTracker
+from notes import NotesWindow
 
 def main():
     #Configure Window using Tk. 
@@ -41,7 +42,18 @@ def main():
             existing.after(100, lambda: existing.attributes("-topmost", False))
             return
         InitiativeTracker(window, initiative_tracker_button)
- 
+
+    def open_notes():
+        existing = getattr(window, "notes_window", None)
+        if existing is not None and existing.winfo_exists():
+            existing.deiconify()
+            existing.lift()
+            existing.focus_force()
+            existing.attributes("-topmost", True)
+            existing.after(100, lambda: existing.attributes("-topmost", False))
+            return
+        NotesWindow(window, dm_notes_button)
+    
     #Toolbar Frame
     toolbar_frame = tk.LabelFrame(window, text="DM SCREEN", labelanchor="n", font=(FONT_TITLE))
     toolbar_frame.grid(row=0, column=0, columnspan=3, sticky="ew", padx=10, pady=(20,0))
@@ -71,10 +83,13 @@ def main():
     #Initialize button for DM Screen Tools
     add_names_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Add\nCustom Names", font=FONT_BUTTON, command=lambda: open_add_names_dialog(window, on_success_callback=lambda: species_entry.config(values=species_list)))
     ToolTip(add_names_button, "Opens a window to add custom names")
-    add_names_button.grid(row=0, column=0)
+    add_names_button.grid(row=0, column=0, padx=10)
     initiative_tracker_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Initiative\nTracker", font=FONT_BUTTON, command=open_initiative_tracker)
     ToolTip(initiative_tracker_button, "Opens a window to track initiative")
-    initiative_tracker_button.grid(row=0, column=1)
+    initiative_tracker_button.grid(row=0, column=1, padx=10)
+    dm_notes_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Notes", font=FONT_BUTTON, command=open_notes)
+    ToolTip(dm_notes_button, "Opens a window to track initiative")
+    dm_notes_button.grid(row=0, column=2, padx=10)
     
     #Initialize variables for the dice frame all the dice buttons and results will go to.    
     die_pool = {"d4": 0, "d6": 0, "d8": 0, "d10": 0, "d12": 0, "d20": 0, "d100": 0}
