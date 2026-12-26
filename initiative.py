@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 from tooltip import ToolTip
 from tkinter import messagebox
+from helper import place_window
 
 class InitiativeTracker:
     def __init__(self, parent, anchor=None):
@@ -10,16 +11,7 @@ class InitiativeTracker:
         self.parent.initiative_window = self.window
         self.window.title("Initiative Tracker")
         self.window.protocol("WM_DELETE_WINDOW", self.close)
-        width, height = 500, 400
-        x, y = 100, 100
-        if anchor is not None:
-            anchor.update_idletasks()
-            x = anchor.winfo_rootx() + anchor.winfo_width() + 10
-            y = anchor.winfo_rooty()
-        #Keep the window fully on screen
-        x = max(0, min(x, self.window.winfo_screenwidth() - width))
-        y = max(0, min(y, self.window.winfo_screenheight() - height))
-        self.window.geometry(f"{width}x{height}+{x}+{y}")
+        place_window(self.window, width=500, height=400, anchor=anchor)
         #Prevent window from getting to small it clips things
         self.window.minsize(500, 400)
         #State Variables

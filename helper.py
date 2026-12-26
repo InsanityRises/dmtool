@@ -93,5 +93,15 @@ def make_scrollable(parent):
     canvas.pack(side="left", fill="both", expand=True)
     scrollbar.pack(side="right", fill="y")
     return inner
+
+def place_window(window, width, height, anchor=None):
+    x, y = 100, 100
+    if anchor is not None:
+        anchor.update_idletasks()
+        x = anchor.winfo_rootx() + anchor.winfo_width() + 10
+        y = anchor.winfo_rooty()
+    x = max(0, min(x, window.winfo_screenwidth() - width))
+    y = max(0, min(y, window.winfo_screenheight() - height))
+    window.geometry(f"{width}x{height}+{x}+{y}")
     
     

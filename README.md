@@ -37,9 +37,10 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 ### DM Screen
 
 - Custom name management:
-- Add custom names to existing species.
-- Create new species with their own name lists.
-- Changes are saved to names.json and persist between sessions.
+  - Add custom names to existing species.
+  - Create new species with their own name lists.
+  - Changes are saved to names.json and persist between sessions.
+- Session notes: create, open, and save plain text or markdown notes (Ctrl+N, Ctrl+O, Ctrl+S).
 
 ### Initiative Tracker
 
@@ -86,11 +87,12 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
    uv run main.py
    ```
 
-## Notes 
+## Usage Notes
 
 - The AI backstory generator is the only feature that needs an OpenRouter API key, set as `OPENROUTER_API_KEY` in a `.env` file. Everything else works without it. If the key is missing, generating a backstory shows an error message instead of a backstory.
 - On WSL2 (WSLg), the window manager may ignore the Initiative Tracker's minimum window size. This is cosmetic.
 - On WSL2 (WSLg), the window manager may ignore requests to raise windows. If the Initiative Tracker is already open, clicking its button again won't bring it to the front. The app doesn't open a second tracker.
+- Session notes are saved to a `notes/` folder, created in the directory you launch the app from. Run `uv run main.py` from the project root to keep them in one place.
 
 ## Roadmap
 
@@ -100,7 +102,6 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 
 ### DM Screen
 
-- Session notes with the ability to create and save notes.
 - Character log for saving generated characters and their backstories.
 
 ### Initiative Tracker
@@ -115,7 +116,6 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 - Expand the in-app Help guide to cover all current features.
 - Explore additional menu options and session management.
 - Keyboard shortcuts (Y/N/C) for the unsaved-changes and confirmation dialogs in the notes window and Initiative Tracker.
-- Shared `place_window` helper for positioning popup windows.
 
 ## About
 

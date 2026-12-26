@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import pathlib
 from constants import NOTES_DIR
+from helper import place_window
 
 try:
     NOTES_DIR.mkdir(exist_ok=True)
@@ -16,15 +17,7 @@ class NotesWindow:
         self.parent.notes_window = self.window
         self.window.title("DM Notes")
         self.window.protocol("WM_DELETE_WINDOW", self.close)
-        width, height = 600, 500
-        x, y = 100, 100
-        if anchor is not None:
-            anchor.update_idletasks()
-            x = anchor.winfo_rootx() + anchor.winfo_width() + 10
-            y = anchor.winfo_rooty()
-        x = max(0, min(x, self.window.winfo_screenwidth() - width))
-        y = max(0, min(y, self.window.winfo_screenheight() - height))
-        self.window.geometry(f"{width}x{height}+{x}+{y}")
+        place_window(self.window, width=600, height=500, anchor=anchor)
         self.window.minsize(400, 300)
 
         toolbar = tk.Frame(self.window)
@@ -100,7 +93,7 @@ class NotesWindow:
     def confirm_discard(self):
         if not self.text.edit_modified():
             return True
-        answer = messagebox.askyesnocancel("Unsaved Notes", "Save changes before continuing?", parent=self.window,)
+        answer = messagebox.askyesnocancel("Unsaved Notes", "Save changes before continuing?", parent=self.window)
         if answer is None:
             return False
         if answer:
