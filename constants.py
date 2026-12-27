@@ -25,6 +25,7 @@ BIND_ACTIONS = [
     (SHIFT_RIGHT_CLICK, -5),
 ]
 NOTES_DIR = pathlib.Path(__file__).parent / "notes"
+CHAR_DIR = pathlib.Path(__file__).parent / "characters"
 CONTROLS_AND_SHORTCUTS = """\
 DM Screen:
 - Add Custom Names: Add custom species or name parts to names.json.

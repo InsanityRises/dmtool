@@ -1,6 +1,6 @@
 import tkinter as tk
 import tkinter.font as tkfont
-from tkinter import ttk
+from tkinter import ttk, messagebox
 from constants import (MIN_TOTAL, MAX_TOTAL, FONT_BODY, FONT_BUTTON, FONT_HEADER, FONT_TITLE, 
                        TOOLTIP_DICE_BUTTON, BUTTON_HEIGHT, BUTTON_WIDTH, BIND_ACTIONS)
 from helper import (DICE_MAP, roll_dice, format_die_pool, create_name, generate_stats, create_backstory, make_scrollable)
@@ -10,6 +10,7 @@ from tooltip import ToolTip
 from dialogs import open_add_names_dialog
 from initiative import InitiativeTracker
 from notes import NotesWindow
+from savecharacter import save_character
 
 def main():
     #Configure Window using Tk. 
@@ -53,6 +54,21 @@ def main():
             existing.after(100, lambda: existing.attributes("-topmost", False))
             return
         NotesWindow(window, dm_notes_button)
+
+    def char_info():
+        name = species_result_text.get().replace("\n", " ")
+        species = selected_species.get().capitalize()
+        backstory = backstory_result_text.get()
+        stats = stats_result_text.get()
+        if name == "Name Shows here:":
+            messagebox.showwarning("Missing Name", "Please generate a character name first.")
+            return
+        if backstory == "Backstory":
+            messagebox.showwarning("Missing Backstory", "Please generate a backstory first.")
+            return
+        if stats == "Stats show here:":
+            stats = None
+        save_character(name=name, species=species, backstory=backstory, stats=stats)
     
     #Toolbar Frame
     toolbar_frame = tk.LabelFrame(window, text="DM SCREEN", labelanchor="n", font=(FONT_TITLE))
@@ -90,6 +106,9 @@ def main():
     dm_notes_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Notes", font=FONT_BUTTON, command=open_notes)
     ToolTip(dm_notes_button, "Opens a window to track initiative")
     dm_notes_button.grid(row=0, column=2, padx=10)
+    save_character_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Save\nCharacter", font=FONT_BUTTON, command=char_info)
+    ToolTip(save_character_button, "Saves current character name, species, and backstory. If stats have been generated they will be included")
+    save_character_button.grid(row=0, column=3, padx=10)
     
     #Initialize variables for the dice frame all the dice buttons and results will go to.    
     die_pool = {"d4": 0, "d6": 0, "d8": 0, "d10": 0, "d12": 0, "d20": 0, "d100": 0}
