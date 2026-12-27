@@ -90,6 +90,7 @@ class InitiativeTracker:
         init_text = self.init_entry.get().strip()
 
         if not name:
+            messagebox.showerror("Invalid Input", "Name is required.")
             return
         try:
             init_val = int(init_text)
@@ -116,6 +117,7 @@ class InitiativeTracker:
     def delete_participant(self):
         selected_items = self.tree.selection()
         if not selected_items:
+            messagebox.showinfo("Missing Selection", "Must select character to delete from combat.")
             return
         index = self.tree.index(selected_items[0])
         self.participants.pop(index)
@@ -146,6 +148,7 @@ class InitiativeTracker:
 
     def start_combat(self):
         if not self.participants:
+            messagebox.showinfo("No Combatants", "Requires at least one combatant to start combat.")
             return
         self.participants.sort(key=lambda p: p["init"], reverse=True)
         self.current_turn = 0

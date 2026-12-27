@@ -113,7 +113,6 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 
 - Automatic initiative generation from player and enemy lists.
 - Automatic initiative rolls with bonuses applied.
-- Show an error when name is missing. 
 
 ### General Improvements
 
