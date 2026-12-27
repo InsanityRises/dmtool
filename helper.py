@@ -81,17 +81,29 @@ def create_backstory(window, species_entry, species_result_text, backstory_resul
         backstory_result_text.set("Error: Invalid API Key.\nPlease check your .env file.")
     except RuntimeError as e:
         backstory_result_text.set(f"Error: {e}")
+    except Exception as e:
+        backstory_result_text.set(f"Unexpected Error: {e}")
 
-def make_scrollable(parent):
+def make_scrollable(parent, min_width=300):
     canvas = tk.Canvas(parent, highlightthickness=0, height=1)
     scrollbar = ttk.Scrollbar(parent, orient="vertical", command=canvas.yview)
+    h_scrollbar = ttk.Scrollbar(parent, orient="horizontal", command=canvas.xview)
     inner = tk.Frame(canvas)
+    canvas_window = canvas.create_window((0, 0), window=inner, anchor="nw")
     inner.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
-    canvas.create_window((0, 0), window=inner, anchor="nw")
-    canvas.configure(yscrollcommand=scrollbar.set)
+    canvas.bind("<Configure>", lambda e: canvas.itemconfigure(canvas_window, width=max(e.width, min_width)))
+    canvas.configure(yscrollcommand=scrollbar.set, xscrollcommand=h_scrollbar.set)
 
-    canvas.pack(side="left", fill="both", expand=True)
-    scrollbar.pack(side="right", fill="y")
+    #scrollbar.pack(side="right", fill="y")
+    #canvas.pack(side="left", fill="both", expand=True)
+    parent.grid_columnconfigure(0, weight=1)
+    parent.grid_columnconfigure(1, weight=0)
+    parent.grid_rowconfigure(0, weight=1)
+    parent.grid_rowconfigure(1, weight=0)
+
+    canvas.grid(row=0, column=0, sticky="nsew")
+    scrollbar.grid(row=0, column=1, sticky="ns")
+    h_scrollbar.grid(row=1, column=0, sticky="ew")
     return inner
 
 def place_window(window, width, height, anchor=None):

@@ -81,18 +81,23 @@ def main():
     dice_frame = tk.LabelFrame(window, text="Dice Controls", labelanchor="n", font=(FONT_TITLE), padx=10, pady=10)
     dice_frame.grid(row=1, column=0, sticky="nsew", padx=5, pady=20)
     dice_inner = make_scrollable(dice_frame)
+    dice_inner.grid_columnconfigure(0, weight=1)
+    dice_inner.grid_columnconfigure(1, weight=1)
     dice_frame_label = tk.Label(dice_inner, text="Click a die button to add die to die pool. Click 'Roll Dice' to roll the die pool.", wraplength=300, font=(FONT_BODY))
     dice_frame_label.grid(row=0, columnspan=2, padx=5, pady=5)
     #Character Frame
     character_frame = tk.LabelFrame(window, text="Character Generation", labelanchor="n", font=(FONT_TITLE), padx=10, pady=30)
     character_frame.grid(row=1, column=1, sticky="nsew", padx=5, pady=20)
     character_inner = make_scrollable(character_frame)
+    character_inner.grid_columnconfigure(0, weight=1)
+    character_inner.grid_columnconfigure(1, weight=1)
     character_frame_label = tk.Label(character_inner, text="Select a Species, Generate a Name and Ability Scores", wraplength=300, font=(FONT_BODY))
     character_frame_label.grid(row=0, columnspan=2, padx=5, pady=5)
     #Backstory Frame
     backstory_frame = tk.LabelFrame(window, text="Backstory", labelanchor="n", font=(FONT_TITLE), padx=10, pady=30)
     backstory_frame.grid(row=1, column=2, sticky="nsew", padx=5, pady=20)
     backstory_inner = make_scrollable(backstory_frame)
+    backstory_inner.grid_columnconfigure(0, weight=1)
     backstory_frame_label = tk.Label(backstory_inner, text="Generate a Backstory for your character\n(Requires a Name first)", font=FONT_BODY)
     backstory_frame_label.grid(row=0, columnspan=2, padx=5, pady=5)
 

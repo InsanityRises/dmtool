@@ -116,7 +116,6 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 
 ### General Improvements
 
-- Improve input validation and error handling.
 - Expand the in-app Help guide to cover all current features.
 - Explore additional menu options and session management.
 - Keyboard shortcuts (Y/N/C) for the unsaved-changes and confirmation dialogs in the notes window and Initiative Tracker.
