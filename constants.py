@@ -30,6 +30,9 @@ CONTROLS_AND_SHORTCUTS = """\
 DM Screen:
 - Add Custom Names: Add custom species or name parts to names.json.
 - Initiative Tracker: Launch a new window to track combat initiative.
+- Notes: A place to add notes for a Session. Abilty to Save and Open notes. 
+- Save Character: Save the currently generated character. With Species, Name, Backstory 
+    and optional ability scores. Can be opened in Notes.
 
 Dice Controls:
 - Left-Click: Add 1 die to the pool.
