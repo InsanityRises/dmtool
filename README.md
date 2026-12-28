@@ -42,6 +42,14 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
   - Changes are saved to names.json and persist between sessions.
 - Session notes: create, open, and save plain text or markdown notes (Ctrl+N, Ctrl+O, Ctrl+S).
 - Character saving: save generated characters as plain text (`.txt`) or Markdown (`.md`) files in a `characters/` folder. Saved characters can be opened later using Session notes.
+- Player roster management:
+  - Create, edit, and remove player entries.
+  - Store initiative bonuses and names for players.
+  - Save and load the player roster as a JSON file.
+- Enemy roster management:
+  - Create, edit, and remove enemy entries.
+  - Store initiative bonuses and names for enemies.
+  - Save and load the enemy roster as a JSON file.
 
 ### Initiative Tracker
 
@@ -103,8 +111,6 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 
 ### DM Screen
 
-- Player management: Create, edit, and remove player entries, including initiative bonuses.
-- Enemy management: Create, edit, and remove custom enemy entries.
 - Monster catalogue: Browse and add monsters from the SRD to the enemy list.
 - Initiative integration: Select players and enemies to automatically populate the Initiative Tracker.
 - Encounter management: Save and reload groups of combatants for recurring encounters.

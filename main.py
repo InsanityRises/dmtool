@@ -11,6 +11,7 @@ from dialogs import open_add_names_dialog
 from initiative import InitiativeTracker
 from notes import NotesWindow
 from savecharacter import save_character
+from combatants import CombatantManager
 
 def main():
     #Configure Window using Tk. 
@@ -69,6 +70,32 @@ def main():
         if stats == "Stats show here:":
             stats = None
         save_character(name=name, species=species, backstory=backstory, stats=stats)
+
+    def open_player_manager():
+        existing = getattr(window, "player_manager_window", None)
+        if existing is not None and existing.winfo_exists():
+            existing.deiconify()
+            existing.lift()
+            existing.focus_force()
+            existing.attributes("-topmost", True)
+            existing.after(100, lambda: existing.attributes("-topmost", False))
+            return
+        roster = player_roster
+        roster_type = "Players"
+        CombatantManager(window, roster, roster_type, manage_players_button)
+
+    def open_enemy_manager():
+        existing = getattr(window, "enemy_manager_window", None)
+        if existing is not None and existing.winfo_exists():
+            existing.deiconify()
+            existing.lift()
+            existing.focus_force()
+            existing.attributes("-topmost", True)
+            existing.after(100, lambda: existing.attributes("-topmost", False))
+            return
+        roster = enemy_roster
+        roster_type = "Enemies"
+        CombatantManager(window, roster, roster_type, manage_enemies_button)
     
     #Toolbar Frame
     toolbar_frame = tk.LabelFrame(window, text="DM SCREEN", labelanchor="n", font=(FONT_TITLE))
@@ -114,6 +141,12 @@ def main():
     save_character_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Save\nCharacter", font=FONT_BUTTON, command=char_info)
     ToolTip(save_character_button, "Saves current character name, species, and backstory. If stats have been generated they will be included")
     save_character_button.grid(row=0, column=3, padx=10)
+    manage_players_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Manage\nPlayers Roster", font=FONT_BUTTON, command=open_player_manager)
+    ToolTip(manage_players_button, "Opens window to add players to a roster. Allows you to load and save different rosters. The current roster can be loaded into initiative tracker")
+    manage_players_button.grid(row=0, column=4, padx=10)
+    manage_enemies_button = tk.Button(toolbar_frame, width=BUTTON_WIDTH, height=BUTTON_HEIGHT, bg="#94c5dd", text="Manage\nEnemies Roster", font=FONT_BUTTON, command=open_enemy_manager)
+    ToolTip(manage_enemies_button, "Opens window to add enemies to a roster. Allows you to load and save different rosters. This current roster can be loaded into initiative tracker")
+    manage_enemies_button.grid(row=0, column=5, padx=10)
     
     #Initialize variables for the dice frame all the dice buttons and results will go to.    
     die_pool = {"d4": 0, "d6": 0, "d8": 0, "d10": 0, "d12": 0, "d20": 0, "d100": 0}
@@ -176,7 +209,9 @@ def main():
     ToolTip(generate_backstory_button, "Uses AI to generate a 3 paragraph backstory")   
     generate_backstory_button.grid(row=1, column=0, pady=10)
 
-    
+    #Create Dictionary Rosters
+    player_roster = {}
+    enemy_roster = {}
 
 
 

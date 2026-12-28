@@ -1,7 +1,6 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 from tooltip import ToolTip
-from tkinter import messagebox
 from helper import place_window
 
 class InitiativeTracker:
