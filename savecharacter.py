@@ -6,17 +6,27 @@ try:
 except OSError:
     pass
 
-def save_character(name, species, backstory, stats=None):
+def save_character(name, species, backstory=None, stats=None):
     md_name = f"# {name}"
     md_species = f"**Species:** {species}"
-    md_backstory = f"## Backstory\n{backstory}"
-    if not stats:        
-        text = f"NAME: {name}\n\nSPECIES: {species}\n\nBACKSTORY:\n{backstory}"
-        md = f"{md_name}\n\n{md_species}\n\n{md_backstory}"
+    if not stats:
+        if not backstory:
+            text = f"NAME: {name}\n\nSPECIES: {species}"
+            md = f"{md_name}\n\n{md_species}"
+        else:
+            md_backstory = f"## Backstory\n{backstory}"       
+            text = f"NAME: {name}\n\nSPECIES: {species}\n\nBACKSTORY:\n{backstory}"
+            md = f"{md_name}\n\n{md_species}\n\n{md_backstory}"
     else:
-        text = f"NAME: {name}\n\nSPECIES: {species}\n\nSTATS:\n{stats}\n\nBACKSTORY:\n{backstory}"
-        md_stats = f"## Ability Scores\n{stats}"
-        md = f"{md_name}\n\n{md_species}\n\n{md_stats}\n\n{md_backstory}"
+        if not backstory:
+            text = f"NAME: {name}\n\nSPECIES: {species}\n\nSTATS:\n{stats}"
+            md_stats = f"## Ability Scores\n{stats}"
+            md = f"{md_name}\n\n{md_species}\n\n{md_stats}"
+        else:
+            text = f"NAME: {name}\n\nSPECIES: {species}\n\nSTATS:\n{stats}\n\nBACKSTORY:\n{backstory}"
+            md_backstory = f"## Backstory\n{backstory}" 
+            md_stats = f"## Ability Scores\n{stats}"
+            md = f"{md_name}\n\n{md_species}\n\n{md_stats}\n\n{md_backstory}"
     file_path = filedialog.asksaveasfilename(initialfile=name, initialdir=str(CHAR_DIR), filetypes=[("Text Files", "*.txt"), ("Markdown Files", "*.md")])
     if not file_path:
         return

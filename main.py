@@ -65,8 +65,7 @@ def main():
             messagebox.showwarning("Missing Name", "Please generate a character name first.")
             return
         if backstory == "Backstory":
-            messagebox.showwarning("Missing Backstory", "Please generate a backstory first.")
-            return
+            backstory = None
         if stats == "Stats show here:":
             stats = None
         save_character(name=name, species=species, backstory=backstory, stats=stats)
