@@ -12,6 +12,7 @@ from initiative import InitiativeTracker
 from notes import NotesWindow
 from savecharacter import save_character
 from combatants import CombatantManager
+from combat_roster_dialog import CombatRosterDialog
 
 def main():
     #Configure Window using Tk. 
@@ -33,7 +34,7 @@ def main():
             die_pool[die] = 0
         die_pool_display_text.set(format_die_pool(die_pool))
         dice_result_text.set("Roll result here:")
-
+       
     def open_initiative_tracker():
         existing = getattr(window, "initiative_window", None)
         if existing is not None and existing.winfo_exists():
@@ -43,7 +44,12 @@ def main():
             existing.attributes("-topmost", True)
             existing.after(100, lambda: existing.attributes("-topmost", False))
             return
-        InitiativeTracker(window, initiative_tracker_button)
+        dialog = CombatRosterDialog(window, initiative_tracker_button)
+        dialog.window.wait_window()
+        include_players, include_enemies = dialog.selections
+        players = player_roster if include_players else None
+        enemies = enemy_roster if include_enemies else None            
+        InitiativeTracker(window, initiative_tracker_button, player_roster=players, enemy_roster=enemies)
 
     def open_notes():
         existing = getattr(window, "notes_window", None)

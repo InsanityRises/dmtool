@@ -61,6 +61,11 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 - Next Turn advances the marker and tracks the current round.
 - Add or remove combatants mid-combat. The turn marker stays on the correct combatant.
 - End Combat clears the roster and resets the tracker.
+- Optional Roster Integration:
+  - Choose to include Players, Enemies, both or neither
+  - Import combatants from the Player and Enemy Management rosters 
+  - Automatically rolls initiative for each included combatant. 
+  
 
 ## Requirements
 
@@ -101,7 +106,10 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 - The AI backstory generator is the only feature that needs an OpenRouter API key, set as `OPENROUTER_API_KEY` in a `.env` file. Everything else works without it. If the key is missing, generating a backstory shows an error message instead of a backstory.
 - On WSL2 (WSLg), the window manager may ignore the Initiative Tracker's minimum window size. This is cosmetic.
 - On WSL2 (WSLg), the window manager may ignore requests to raise windows. If the Initiative Tracker is already open, clicking its button again won't bring it to the front. The app doesn't open a second tracker.
-- Session notes are saved to a `notes/` folder, created in the directory you launch the app from. Run `uv run main.py` from the project root to keep them in one place.
+- Saved files are placed in directories created in the directory you launch the app from. Run `uv run main.py` from the project root to keep them in one place. 
+  - Session notes are saved to a `notes/` folder.
+  - Characters are saved to a `characters/` folder. 
+  - Rosters are saved to a `rosters/` folder.
 
 ## Roadmap
 
@@ -112,13 +120,10 @@ DM Tool brings together dice rolling, character generation, AI-powered backstori
 ### DM Screen
 
 - Monster catalogue: Browse and add monsters from the SRD to the enemy list.
-- Initiative integration: Select players and enemies to automatically populate the Initiative Tracker.
 - Encounter management: Save and reload groups of combatants for recurring encounters.
 
 ### Initiative Tracker
 
-- Automatic initiative generation from player and enemy lists.
-- Automatic initiative rolls with bonuses applied.
 
 ### General Improvements
 

@@ -2,9 +2,10 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from tooltip import ToolTip
 from helper import place_window
+import dice
 
 class InitiativeTracker:
-    def __init__(self, parent, anchor=None):
+    def __init__(self, parent, anchor=None, player_roster=None, enemy_roster=None):
         self.parent = parent        
         self.window = tk.Toplevel(self.parent)
         self.parent.initiative_window = self.window
@@ -17,6 +18,8 @@ class InitiativeTracker:
         self.participants = []
         self.current_turn = None
         self.round_number = 1
+        self.add_rosters(player_roster, enemy_roster)
+        
         #Left Panel: Controls & Inputs
         left_panel = tk.Frame(self.window, padx=10, pady=10)
         left_panel.pack(side="left", fill="y", anchor="n")
@@ -83,6 +86,8 @@ class InitiativeTracker:
         self.tree.configure(yscrollcommand=scrollbar.set)
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
+
+        self.update_roster()
 
     def add_participant(self, event=None):
         name = self.name_entry.get().strip().capitalize()
@@ -178,6 +183,16 @@ class InitiativeTracker:
     def confirm_end_combat(self):
         if messagebox.askyesno("End Combat", "End combat and clear the tracker?", parent=self.window):
             self.end_combat()
+
+    def add_rosters(self, player_roster=None, enemy_roster=None):
+        for roster in (player_roster, enemy_roster):
+            if not roster:
+                continue
+            for combatant in roster.values():
+                roll = dice.d20()[0]
+                initiative = roll + combatant["initiative_bonus"]
+
+                self.participants.append({"name": combatant["name"], "init": initiative})
 
     def close(self):
         if self.participants:

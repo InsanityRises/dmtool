@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import MagicMock, patch
-
+import dice
 from initiative import InitiativeTracker
 
 
@@ -421,6 +421,127 @@ class TestInitiativeTracker(unittest.TestCase):
 
         self.tracker.window.destroy.assert_called_once()
         self.assertIsNone(self.tracker.parent.initiative_window)
+
+    # --------------------------------------------------
+    # add_rosters
+    # --------------------------------------------------
+
+    @patch("initiative.dice.d20")
+    def test_add_rosters_with_players_and_enemies(self, roll):
+        players = {
+            "player1": {
+                "name": "Aragorn",
+                "initiative_bonus": 3
+            },
+            "player2": {
+                "name": "Legolas",
+                "initiative_bonus": 4
+            }
+        }
+
+        enemies = {
+            "enemy1": {
+                "name": "Goblin",
+                "initiative_bonus": 2
+            }
+        }
+
+        roll.side_effect = [[10], [15], [8]]
+
+        self.tracker.add_rosters(players, enemies)
+
+        self.assertEqual(
+            self.tracker.participants,
+            [
+                {"name": "Aragorn", "init": 13},
+                {"name": "Legolas", "init": 19},
+                {"name": "Goblin", "init": 10}
+            ]
+        )
+        self.assertEqual(roll.call_count, 3)
+
+    @patch("initiative.dice.d20", return_value=[10])
+    def test_add_rosters_with_players_only(self, roll):
+        players = {
+            "player1": {
+                "name": "Aragorn",
+                "initiative_bonus": 3
+            }
+        }
+
+        self.tracker.add_rosters(players)
+
+        self.assertEqual(
+            self.tracker.participants,
+            [{"name": "Aragorn", "init": 13}]
+        )
+        roll.assert_called_once()
+
+    @patch("initiative.dice.d20", return_value=[10])
+    def test_add_rosters_with_enemies_only(self, roll):
+        enemies = {
+            "enemy1": {
+                "name": "Goblin",
+                "initiative_bonus": 2
+            }
+        }
+
+        self.tracker.add_rosters(enemy_roster=enemies)
+
+        self.assertEqual(
+            self.tracker.participants,
+            [{"name": "Goblin", "init": 12}]
+        )
+        roll.assert_called_once()
+
+    @patch("initiative.dice.d20")
+    def test_add_rosters_with_no_rosters(self, roll):
+        self.tracker.add_rosters()
+
+        self.assertEqual(self.tracker.participants, [])
+        roll.assert_not_called()
+
+    @patch("initiative.dice.d20", return_value=[10])
+    def test_add_rosters_does_not_mutate_original_rosters(self, roll):
+        players = {
+            "player1": {
+                "name": "Aragorn",
+                "initiative_bonus": 3
+            }
+        }
+
+        original_players = {
+            "player1": {
+                "name": "Aragorn",
+                "initiative_bonus": 3
+            }
+        }
+
+        self.tracker.add_rosters(players)
+
+        self.assertEqual(players, original_players)
+
+    @patch("initiative.dice.d20")
+    def test_add_rosters_does_not_sort_participants(self, roll):
+        players = {
+            "player1": {
+                "name": "Goblin",
+                "initiative_bonus": 0
+            },
+            "player2": {
+                "name": "Dragon",
+                "initiative_bonus": 0
+            }
+        }
+
+        roll.side_effect = [[5], [20]]
+
+        self.tracker.add_rosters(players)
+
+        self.assertEqual(
+            [p["name"] for p in self.tracker.participants],
+            ["Goblin", "Dragon"]
+        )
 
 
 if __name__ == "__main__":
